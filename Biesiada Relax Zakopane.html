@@ -1,0 +1,5720 @@
+
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Moje Piosenki</title>
+
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background: #f1f5fb;
+      color: #172b4d;
+    }
+
+    header {
+      background: #244b7d;
+      color: white;
+      text-align: center;
+      padding: 28px 15px;
+    }
+
+    header h1 {
+      margin: 0 0 8px;
+      font-size: 34px;
+    }
+
+    header p {
+      margin: 0;
+      font-size: 17px;
+    }
+
+    main {
+      max-width: 1000px;
+      margin: 25px auto;
+      padding: 0 15px;
+    }
+
+    .panel {
+      background: white;
+      border-radius: 12px;
+      padding: 22px;
+      box-shadow: 0 3px 12px #00000010;
+    }
+
+    h2 {
+      margin-top: 0;
+    }
+
+    .song-list {
+      display: grid;
+      gap: 12px;
+    }
+
+    button {
+      cursor: pointer;
+      border: none;
+      border-radius: 8px;
+      padding: 15px;
+      font-size: 16px;
+      font-weight: bold;
+    }
+
+    .song-button {
+      background: #2c5fa5;
+      color: white;
+      text-align: left;
+    }
+
+    .song-button:hover {
+      background: #193f76;
+    }
+
+    #lyrics {
+      white-space: pre-wrap;
+      line-height: 1.8;
+      font-size: 17px;
+      overflow-wrap: anywhere;
+    }
+
+    #back {
+      background: #244b7d;
+      color: white;
+      margin-top: 20px;
+    }
+
+    #back:hover {
+      background: #193653;
+    }
+
+    footer {
+      text-align: center;
+      padding: 20px;
+      color: #526781;
+    }
+
+    [hidden] {
+      display: none !important;
+    }
+  </style>
+</head>
+
+<body>
+  <header>
+    <h1>♫ Moje Piosenki</h1>
+    <p>Wybierz utwór, aby zobaczyć jego tekst</p>
+  </header>
+
+  <main>
+    <!-- Strona 1: lista piosenek -->
+    <section id="home" class="panel">
+      <h2>Lista piosenek</h2>
+      <div id="songList" class="song-list"></div>
+    </section>
+
+    <!-- Strona 2: tekst wybranej piosenki -->
+    <section id="songPage" class="panel" hidden>
+      <h2 id="songTitle"></h2>
+      <div id="lyrics"></div>
+      <button id="back" type="button">
+        ← Powrót do listy
+      </button>
+    </section>
+  </main>
+
+  <footer>
+    Moje Piosenki ♪
+  </footer>
+
+  <script>
+    // Tutaj dodawaj własne piosenki.
+    // Wpisz tytuł oraz tekst, do którego masz prawa.
+
+    const songs = [
+      {
+        title: "001 Ty mnie oszukałaś",
+        lyrics: 
+`
+Powiedziałaś w poniedziałek, 
+Że pójdziemy kupić wianek, 
+Ja przyszedłem, ciebie nie ma, 
+Oszukałaś mnie. 
+A we wtorek ma jedyna 
+Obiecałaś lampkę wina, 
+Ja przyszedłem, ciebie nie ma, 
+Oszukałaś mnie. 
+
+Ty mnie oszukałaś, 
+Serce mi zabrałaś, 
+Mnie młodego chłopca 
+Ciągle czarowałaś. 
+Ty mnie oszukałaś, 
+Serce mi zabrałaś, 
+Mnie młodego chłopca 
+Ciągle czarowałaś. 
+
+W środę miałaś dać naukę 
+Jak z miłości zrobić sztukę, 
+Ja przyszedłem, ciebie nie ma, 
+Oszukałaś mnie. 
+A w czwartkowe popołudnie 
+Miało być tak pięknie cudnie, 
+Ja przyszedłem, ciebie nie ma, 
+Oszukałaś mnie. 
+
+Ty mnie oszukałaś, 
+Serce mi zabrałaś, 
+Mnie młodego chłopca 
+Ciągle czarowałaś. 
+Ty mnie oszukałaś, 
+Serce mi zabrałaś, 
+Mnie młodego chłopca 
+Ciągle czarowałaś. 
+
+Obiecałaś fajny piątek 
+I grę wstępną na początek, 
+Ja przyszedłem, ciebie nie ma, 
+Oszukałaś mnie. 
+A w sobotę na śniadanie 
+Obiecałaś mi kochanie, 
+Ja przyszedłem, ciebie nie ma, 
+Oszukałaś mnie. 
+
+Ty mnie oszukałaś, 
+Serce mi zabrałaś, 
+Mnie młodego chłopca 
+Ciągle czarowałaś. 
+Ty mnie oszukałaś, 
+Serce mi zabrałaś, 
+Mnie młodego chłopca 
+Ciągle czarowałaś. 
+
+A w niedzielę po kościele 
+Miało huczne być wesele, 
+Ja przyszedłem, ciebie nie ma, 
+Oszukałaś mnie. 
+
+Ty mnie oszukałaś, 
+Serce mi zabrałaś, 
+Mnie młodego chłopca 
+Ciągle czarowałaś. 
+Ty mnie oszukałaś, 
+Serce mi zabrałaś, 
+Mnie młodego chłopca 
+Ciągle czarowałaś. 
+
+Cały tydzień tak czadowy, 
+A ja dalej doję krowy. 
+Ja przyszedłem, ciebie nie ma, 
+Oszukałaś mnie. 
+
+Miałem być kochany, 
+Tyś zaczęła taką grę, 
+A zostałem znowu sam, 
+Oszukałaś mnie. 
+
+Laj laj la la la 
+Laj laj la la la 
+Laj laj la la la 
+Laj laj laj 
+Laj laj la la la 
+Laj laj la la la 
+Laj laj la la la 
+Laj laj laj 
+
+`
+      },
+      {
+        title: "002 Mazureczek (Hej z góry góry jadą mazury) ",
+        lyrics: 
+`
+1. Hej z góry z góry
+Jadą mazury
+Hej z góry z góry
+Jadą mazury
+Jedzie jedzie mazureczek
+Wiezie wiezie mój wianeczek
+Hej rozmarynowy
+Jedzie jedzie mazureczek
+Wiezie wiezie mój wianeczek
+Hej rozmarynowy
+
+2. Przyjechał w nocy
+Koło północy
+Przyjechał w nocy
+Koło północy
+Stuka puka w okieneczko
+Otwórz otwórz panieneczko
+Hej koniom wody dać
+Stuka puka w okieneczko
+Otwórz otwórz panieneczko
+Hej koniom wody dać
+
+3. Jakże ja mam wstać
+Koniom wody dać
+Jakże ja mam wstać
+Koniom wody dać
+Kiengij mamcia zakazała
+Żebym chłopcom wpierw dawała
+Hej trzeba jej się bać
+Kiengij mamcia zakazała
+Żebym chłopcom wpierw dawała
+Hej trzeba jej się bać
+
+4. A Ty się nie bój
+Siadaj na koń mój
+A Ty się nie bój
+Siadaj na koń mój
+Pojedziemy w obce kraje
+Tam są inne obyczaje
+Hej malowany wóz
+Pojedziemy w obce kraje
+Tam są inne obyczaje
+Hej malowany wóz
+
+5. Przez wieś jechali
+Ludzie gadali
+Przez wieś jechali
+Ludzie gadali
+Co to co to za dziewczyna
+Co to co to za jedyna
+Hej jedzie z chłopcami
+Co to co to za dziewczyna
+Co to co to za jedyna
+Hej jedzie z chłopcami
+
+`
+      },
+     
+        {
+        title: "003 W tym małym kwiatku czerwonym",
+        lyrics: 
+`
+Kwiaty kocham i ciebie, 
+Słońce i ciepły wiatr, 
+Latem błękit na niebie, 
+Kocham dziś cały świat. 
+
+W tym małym kwiatku czerwonym 
+Szczęście zamyka się moje, 
+Cały mój świat wymarzony 
+I wszystkie uśmiechy moje. 
+W tym małym kwiatku czerwonym 
+Szczęście zamyka się moje, 
+Cały mój świat wymarzony 
+I wszystkie uśmiechy moje. 
+
+Gra gitara piosenkę, 
+Płynie melodia ta w świat. 
+Podaj mi swoją rękę, 
+A w niej czerwony kwiat. 
+
+W tym małym kwiatku czerwonym 
+Szczęście zamyka się moje, 
+Cały mój świat wymarzony 
+I wszystkie uśmiechy moje. 
+W tym małym kwiatku czerwonym 
+Szczęście zamyka się moje, 
+Cały mój świat wymarzony 
+I wszystkie uśmiechy moje. 
+
+Mały kwiatku czerwony, 
+Dziś mi tak smutno i źle, 
+Świat jest szary, zamglony, 
+Ty do mnie uśmiechnij się. 
+
+W tym małym kwiatku czerwonym 
+Szczęście zamyka się moje, 
+Cały mój świat wymarzony 
+I wszystkie uśmiechy moje. 
+W tym małym kwiatku czerwonym 
+Szczęście zamyka się moje, 
+Cały mój świat wymarzony 
+I wszystkie uśmiechy moje. 
+
+Cóż, jeszcze na ciebie patrzę, 
+Jutro zabierze mnie świat, 
+A w sercu moim zostanie 
+Na zawsze czerwony kwiat. 
+
+W tym małym kwiatku czerwonym 
+Szczęście zamyka się moje, 
+Cały mój świat wymarzony 
+I wszystkie uśmiechy moje. 
+W tym małym kwiatku czerwonym 
+Szczęście zamyka się moje, 
+Cały mój świat wymarzony 
+I wszystkie uśmiechy moje. 
+
+`
+        },
+  
+        {
+        title: "004 Dolina dolina ",
+        lyrics: 
+`
+Hej dolina, dolina, 
+A w dolinie jawory, haha. 
+Czy pamiętasz dziewczyno, 
+Razem spędzone wieczory? 
+Jak nóżka nóżkę wodziła, 
+A rączka rączkę pieściła, haha. 
+Oczka w oczka patrzały, 
+A usta, usta całowały. 
+
+Czy pamiętasz dziewczyno, 
+Ten wieczór pod jaworem, haha. 
+Jam cię czule namawiał, 
+A ty spełniałaś mą wolę. 
+Jak nóżka nóżkę wodziła, 
+A rączka rączkę pieściła, haha. 
+Oczka w oczka patrzały, 
+A usta, usta całowały. 
+
+Czy pamiętasz dziewczyno, 
+Tamtą noc tam w stodole, haha. 
+Jam cię czule całował, 
+A ty spełniałaś mą wolę. 
+Jak nóżka nóżkę wodziła, 
+A rączka rączkę pieściła, haha. 
+Oczka w oczka patrzały, 
+A usta, usta całowały. 
+
+Czy pamiętasz dziewczyno, 
+Jak kiedyś byłem młody, haha. 
+Ty biegałaś po łące, 
+A ja zbierałem jagody. 
+Jak nóżka nóżkę wodziła, 
+A rączka rączkę pieściła, haha. 
+Oczka w oczka patrzały, 
+A usta, usta całowały. 
+
+Czy pamiętasz dziewczyno, 
+Jak kiedyś byłem młody, haha. 
+Jak biegałaś po łące 
+I piłaś wodę z jeziora. 
+Jak nóżka nóżkę wodziła, 
+A rączka rączkę pieściła, haha. 
+Oczka w oczka patrzały, 
+A usta, usta całowały. 
+
+`
+        },
+
+
+        {
+        title: "005 Chachary ",
+        lyrics: 
+`
+Starsi ludzie powiadali, 
+Że Chachary wyzdychali. 
+
+A Chachary żyją 
+I gorzałkę piją, 
+Z góry spoglądają, 
+Wszystkich w nosie mają. 
+
+Jedna baba drugiej babie 
+Wsadziła do oka grabie. 
+
+A Chachary żyją 
+I gorzałkę piją, 
+Z góry spoglądają, 
+Wszystkich w nosie mają. 
+
+Jak jej grabie wyciągali, 
+To jej oko rozerwali. 
+
+A Chachary żyją 
+I gorzałkę piją, 
+Z góry spoglądają, 
+Wszystkich w nosie mają. 
+
+Moja ciocia z Ciechocinka 
+Robi siusiu co godzinka. 
+
+A Chachary żyją 
+I gorzałkę piją, 
+Z góry spoglądają, 
+Wszystkich w nosie mają. 
+
+Co godzina, co momencik, 
+Bo ma mały instrumencik. 
+
+A Chachary żyją 
+I gorzałkę piją, 
+Z góry spoglądają, 
+Wszystkich w nosie mają. 
+
+Każdy rolnik postępowy 
+Sam hoduje swoje krowy. 
+
+A Chachary żyją 
+I gorzałkę piją, 
+Z góry spoglądają, 
+Wszystkich w nosie mają.
+ 
+Każda krowa postępowa 
+Dobre mleko dać gotowa. 
+
+A Chachary żyją 
+I gorzałkę piją, 
+Z góry spoglądają, 
+Wszystkich w nosie mają. 
+
+Z tego mleka jest najlepsza 
+Polska margaryna mleczna. 
+
+A Chachary żyją 
+I gorzałkę piją, 
+Z góry spoglądają, 
+Wszystkich w nosie mają. 
+
+A Chachary żyją 
+I gorzałkę piją, 
+Z góry spoglądają, 
+Wszystkich w nosie mają. 
+
+.`
+        },
+
+
+        {
+        title: "006 Panno Walerciu",
+        lyrics: 
+`
+Panno Walerciu kupię ci, 
+Panno Walerciu kupię ci, 
+Kupię ci fiata na stare lata, 
+Panno Walerciu kupię ci. 
+Kupię ci fiata na stare lata, 
+Panno Walerciu kupię ci. 
+
+O bella, bella, bella Mari, 
+Bella Mari, bella Mari. 
+O bella, bella, bella Mari 
+Bella Mari i już. 
+O bella, bella, bella Mari, 
+Bella Mari, bella Mari. 
+O bella, bella, bella Mari 
+Bella Mari i już. 
+
+Panno Walerciu wsadzę ci 
+Panno Walerciu wsadzę ci 
+Wsadzę ci piórko do kapelusza, 
+Panno Walerciu wsadzę ci. 
+Wsadzę ci piórko do kapelusza, 
+Panno Walerciu wsadzę ci. 
+
+O bella, bella, bella Mari, 
+Bella Mari, bella Mari. 
+O bella, bella, bella Mari 
+Bella Mari i już. 
+O bella, bella, bella Mari, 
+Bella Mari, bella Mari. 
+O bella, bella, bella Mari 
+Bella Mari i już. 
+
+Panno Walerciu ciotkę masz, 
+Panno Walerciu ciotkę masz, 
+Ciotkę masz w stanach i na Bielanach, 
+Panno Walerciu ciotkę masz. 
+Ciotkę masz w stanach i na Bielanach, 
+Panno Walerciu ciotkę masz. 
+
+O bella, bella, bella Mari, 
+Bella Mari, bella Mari. 
+O bella, bella, bella Mari 
+Bella Mari i już. 
+O bella, bella, bella Mari, 
+Bella Mari, bella Mari. 
+O bella, bella, bella Mari 
+Bella Mari i już. 
+
+Panno Walerciu brudną masz, 
+Panno Walerciu brudną masz, 
+Brudną masz szyję, bo się nie myjesz, 
+Panno Walerciu brudną masz. 
+Brudną masz szyję, bo się nie myjesz, 
+Panno Walerciu brudną masz. 
+
+O bella, bella, bella Mari, 
+Bella Mari, bella Mari. 
+O bella, bella, bella Mari 
+Bella Mari i już. 
+O bella, bella, bella Mari, 
+Bella Mari, bella Mari. 
+O bella, bella, bella Mari 
+Bella Mari i już. 
+
+Panno Walerciu dajesz mi, 
+Panno Walerciu dajesz mi, 
+Dajesz mi ręce, ale nic więcej, 
+Panno Walerciu dajesz mi. 
+Dajesz mi ręce, ale nic więcej, 
+Panno Walerciu dajesz mi. 
+
+O bella, bella, bella Mari, 
+Bella Mari, bella Mari. 
+O bella, bella, bella Mari 
+Bella Mari i już. 
+O bella, bella, bella Mari, 
+Bella Mari, bella Mari. 
+O bella, bella, bella Mari 
+Bella Mari i już. 
+
+`
+        },
+
+        {
+        title: "007 Siedem czerwonych róż",
+        lyrics: 
+`
+Czasu pewnego swojej dziewczynie 
+Oświadczyć chciałem się. 
+Byłem zbyt młody, więc nie wiedziałem 
+Jak to powiedzieć jej. 
+Długo chodziłem, długo czekałem, 
+Zastanawiałem się. 
+Bukiet tych kwiatów, tak pomyślałem 
+I do niej udam się. 
+
+Przynoszę Tobie moja dziewczyno 
+Siedem czerwonych róż. 
+Powiedz czy będziesz 
+Moją na zawsze już. 
+Przynoszę Tobie moja dziewczyno 
+Siedem czerwonych róż. 
+Powiedz czy będziesz 
+Moją na zawsze już. 
+
+Dziewczę kwiatami się ucieszyło 
+I uśmiechnęło się. 
+Dziewczę na zawsze moją już było 
+I pokochało mnie. 
+Będziemy razem do końca życia, 
+Będziemy kochać się. 
+Jesteśmy szczęściem, moją miłością 
+O Tobie tylko śnię. 
+
+Przynoszę Tobie moja dziewczyno 
+Siedem czerwonych róż. 
+Powiedz czy będziesz 
+Moją na zawsze już. 
+Przynoszę Tobie moja dziewczyno 
+Siedem czerwonych róż. 
+Powiedz czy będziesz 
+Moją na zawsze już. 
+
+Przynoszę Tobie moja dziewczyno 
+Siedem czerwonych róż. 
+Powiedz czy będziesz 
+Moją na zawsze już. 
+Przynoszę Tobie moja dziewczyno 
+Siedem czerwonych róż. 
+Powiedz czy będziesz 
+Moją na zawsze już. 
+
+.`
+        },
+
+
+        {
+        title: "008 Hej bystro woda ",
+        lyrics: 
+`
+Hej bystro woda, bystro wodzicka, 
+Pytało dziywce o Janicka. 
+Hej lesiy ciemny, wirsku zielony, 
+Kaj mój Janicek umilony. 
+Hej lesiy ciemny, wirsku zielony, 
+Kaj mój Janicek umilony. 
+
+Hej powiadali, hej powiadali, 
+Hej ze Janicka porumbali, 
+Hej porumbali go Orawiany, 
+Hej za łowiecki, za barany. 
+Hej porumbali go Orawiany, 
+Hej za łowiecki, za barany. 
+
+Hej dziwce slocha, hej dziwce płace: 
+Hej ze Janicka nie obace. 
+U orawskiego zamecku ściany 
+Leży Janicek porumbany. 
+U orawskiego zamecku ściany 
+Leży Janicek porumbany. 
+
+Hej baciar pije, hej baciar płaci, 
+Hej ze baciara płacom dzieci, 
+Hej płacom dzieci, hej płace żona, 
+Hej ze baciara nima w doma. 
+Hej płacom dzieci, hej płace żona, 
+Hej ze baciara nima w doma. 
+
+Hej dolom, dolom, od skalnych Tater, 
+Hej poświstuje halny wiater. 
+Hej poświstuje, hej ciska bidom, 
+Hej po dolinach chłopcy idom. 
+Hej poświstuje, hej ciska bidom, 
+Hej po dolinach chłopcy idom. 
+
+`
+        },
+
+        {
+        title: "009 Hej hej góralu",
+        lyrics: 
+`
+Posadzili bacę 
+Na kamieni kupę, 
+Obchodzili wkoło 
+Całowali w czoło. 
+Posadzili bacę 
+Nad brzegiem Dunajca, 
+Jednym ruchem kosy 
+Obcięli mu włosy. 
+
+Hej hej góralu, czy ci nie żal? 
+Hej hej góralu, wracaj do hal. 
+Hej hej góralu, czy ci nie żal? 
+Hej hej góralu, wracaj do hal. 
+
+Jedzie Arab jedzie, 
+Wielbłąd pod nim hasa. 
+Arab se ogląda 
+Swojego wielbłąda. 
+Jedzie Arab jedzie, 
+W spodniach ma dwie dziury, 
+A w tych dziurach widać 
+To co znoszą kury. 
+
+Hej hej góralu, czy ci nie żal? 
+Hej hej góralu, wracaj do hal. 
+Hej hej góralu, czy ci nie żal? 
+Hej hej góralu, wracaj do hal. 
+
+Maryś moja Maryś 
+Aleś ty niechluja, 
+Żeś mnie przy mej mamie 
+Złapała za ramię. 
+Maryś moja Maryś 
+Nie zamknęłaś izby. 
+Wleci duża mucha 
+Wpadnie Ci do ucha. 
+
+Hej hej góralu, czy ci nie żal? 
+Hej hej góralu, wracaj do hal. 
+Hej hej góralu, czy ci nie żal? 
+Hej hej góralu, wracaj do hal. 
+
+.`
+        },
+
+
+        {
+        title: "010 W siną dal",
+        lyrics: 
+`
+Adela już zakłada suknię cienką, 
+Na wiosnę kwiatki rosną 
+I kwitnie miesiąc maj. 
+Gdy spytasz ją: dla kogo ta sukienka? 
+To dla kochasia, który odszedł w siną dal. 
+
+W siną dal, w siną dal, 
+Dla kochasia, który odszedł w siną dal. 
+W siną dal, w siną dal, 
+Dla kochasia, który odszedł w siną dal. 
+Czerwone ma podwiązki pod tą suknią 
+
+Na wiosnę kwiatki rosną 
+I kwitnie miesiąc maj. 
+Gdy spytasz ją: dla kogo taki luksus? 
+Dla kochasia, który odszedł w siną dal. 
+
+W siną dal, w siną dal, 
+Dla kochasia, który odszedł w siną dal. 
+W siną dal, w siną dal, 
+Dla kochasia, który odszedł w siną dal. 
+
+Na ścianie ślub stwierdzony rejentalnie, 
+Na wiosnę kwiatki rosną 
+I kwitnie miesiąc maj. 
+Gdy spytasz ją: z kim żyła tak moralnie? 
+Z tym kochasiem, który odszedł w siną dal. 
+
+W siną dal, w siną dal, 
+Z tym kochasiem, który odszedł w siną dal. 
+W siną dal, w siną dal, 
+Z tym kochasiem, który odszedł w siną dal. 
+U domu drzwi jej ojciec czyści spluwę, 
+
+Na wiosnę kwiatki rosną 
+I kwitnie miesiąc maj. 
+Gdy spytasz go: na czyją to jest zgubę? 
+Na kochasia, który odszedł w siną dal. 
+
+W siną dal, w siną dal, 
+Na kochasia, który odszedł w siną dal. 
+Wsiną dal, w siną dal, 
+Na kochasia, który odszedł w siną dal. 
+
+W siną dal, w siną dal, 
+Na kochasia, który odszedł w siną dal. 
+W siną dal, w siną dal, 
+Na kochasia, który odszedł w siną dal. 
+
+`
+        },
+
+        {
+        title: "011 Hej kawalerowie",
+        lyrics: 
+`
+Koło mego miasteczka 
+Była piękna dziewczyna. 
+Hej, piękna była, 
+Piękna jak jagoda, 
+Ale była za młoda. 
+Hej, piękna była, 
+Piękna jak jagoda, 
+Ale była za młoda. 
+
+Hej, hej kawalerowie 
+Nie zawracajcie 
+Dziewczynom w głowie. 
+Hej, hej kawalerowie 
+Nie zawracajcie 
+Dziewczynom w głowie. 
+Hej, hej kawalerowie 
+Nie zawracajcie 
+Dziewczynom w głowie. 
+Hej, hej kawalerowie 
+Nie zawracajcie 
+Dziewczynom w głowie. 
+
+A ta nasza dziewczyna 
+Każdego chłopca chciała. 
+Osiemnaście lat 
+Hej osiemnaście lat, 
+Ona jeszcze nie miała. 
+Osiemnaście lat 
+Hej osiemnaście lat, 
+Ona jeszcze nie miała. 
+
+Hej, hej kawalerowie 
+Nie zawracajcie 
+Dziewczynom w głowie. 
+Hej, hej kawalerowie 
+Nie zawracajcie 
+Dziewczynom w głowie. 
+Hej, hej kawalerowie 
+Nie zawracajcie 
+Dziewczynom w głowie. 
+Hej, hej kawalerowie 
+Nie zawracajcie 
+Dziewczynom w głowie. 
+
+A ta nasza dziewczyna, 
+Pięknie wymalowana. 
+Hej corne ocka, 
+Piękne corne ocka, 
+Ona dziewcyna miała. 
+Hej corne ocka, 
+Piękne corne ocka, 
+Ona dziewcyna miała. 
+
+Hej, hej kawalerowie 
+Nie zawracajcie 
+Dziewczynom w głowie. 
+Hej, hej kawalerowie 
+Nie zawracajcie 
+Dziewczynom w głowie. 
+Hej, hej kawalerowie 
+Nie zawracajcie 
+Dziewczynom w głowie. 
+Hej, hej kawalerowie 
+Nie zawracajcie 
+Dziewczynom w głowie. 
+
+.`
+        },
+
+
+        {
+        title: "012 Stoi Andzia",
+        lyrics: 
+`
+Stoi Andzia w ogrodzie, 
+Po kolana we wodzie. 
+Stoi Andzia w ogrodzie, w ogrodzie, 
+Po kolana we wodzie. 
+Stoi Andzia w ogrodzie, w ogrodzie, 
+Po kolana we wodzie. 
+
+Chłopcy się tam zebrali 
+I na Andzię wołali. 
+Chłopcy się tam zebrali, zebrali 
+I na Andzię wołali. 
+Chłopcy się tam zebrali, zebrali 
+I na Andzię wołali. 
+
+Andziu, Andziu kochana, 
+Chodźże z nami do siana. 
+Andziu, Andziu kochana, kochana, 
+Chodźże z nami do siana. 
+Andziu, Andziu kochana, kochana, 
+Chodźże z nami do siana. 
+
+Co ja bym tam robiła, 
+Mama by mnie zabiła. 
+Co ja bym tam robiła, robiła, 
+Mama by mnie zabiła. 
+Co ja bym tam robiła, robiła, 
+Mama by mnie zabiła. 
+
+A ty mamie tak powiedz, 
+Że ty idziesz na spowiedź. 
+A ty mamie tak powiedz, tak powiedz, 
+Że ty idziesz na spowiedź. 
+A ty mamie tak powiedz, tak powiedz, 
+Że ty idziesz na spowiedź. 
+
+To się mamcia ucieszy, 
+Że jej córka nie grzeszy. 
+To się mamcia ucieszy, ucieszy, 
+Że jej córka nie grzeszy. 
+To się mamcia ucieszy, ucieszy, 
+Że jej córka nie grzeszy. 
+
+`
+        },
+
+
+        {
+        title: "013 Skrzypeczki",
+        lyrics: 
+`
+Gdym się na świat narodziła 
+Matuś moja rzekła mi, 
+Córuś moja, córuś miła, 
+Te skrzypeczki daję ci, kochana. 
+Córuś moja, córuś miła, 
+Te skrzypeczki daję ci. 
+
+Te skrzypeczki rzecz nabyta, 
+Byle komu nie daj grać. 
+Do szesnastu latek życia 
+Nie pokazuj ich na świat, nikomu. 
+Do szesnastu latek życia 
+Nie pokazuj ich na świat. 
+
+Gdym szesnaście latek miała, 
+To nieszczęście stało się. 
+Ja skrzypeczki swe wyjęłam, 
+By na świat pokazać je. 
+Ja skrzypeczki swe wyjęłam, 
+By na świat pokazać je. 
+
+Smyczek cienki miał, niedługi, 
+I pociągał raz po raz. 
+Struna pękła, ja zemdlałam, 
+Bo to było pierwszy raz. 
+Struna pękła, ja zemdlałam, 
+Bo to było pierwszy raz. 
+
+Kiedy miałam lat dwadzieścia 
+To dawałam raz po raz. 
+Już tak wtedy nie bolało, 
+Jak bolało pierwszy raz. 
+Już tak wtedy nie bolało, 
+Jak bolało pierwszy raz. 
+
+A gdy miałam lat czterdzieści, 
+Mąż mój starym bykiem był, 
+Ja mu skrzypki rozkładałam, 
+A on do nich nie miał sił. 
+Ja mu skrzypki rozkładałam, 
+A on do nich nie miał sił. 
+
+A kolega mego męża 
+Dobry talent w sobie miał. 
+Gdy nie było w domu męża, 
+To on na nich pięknie grał. 
+Gdy nie było w domu męża, 
+To on na nich pięknie grał. 
+
+Gdym sześćdziesiąt lat skończyła 
+Nikt na skrzypcach nie chciał grać. 
+Struny były poszarpane 
+I nie chciały głosu dać. 
+Struny były poszarpane 
+I nie chciały głosu dać. 
+
+.`
+        },
+
+
+        {
+        title: "014 Hej Góralu",
+        lyrics: 
+`
+Posadzili bacę 
+Nad brzegiem Dunajca, 
+Podali mu kosę, 
+Obcięli mu włosy. 
+Posadzili bacę 
+Na kamieni kupę, 
+Obchodzili wkoło, 
+Całowali w czoło. 
+
+Hej, hej góralu, 
+Czy ci nie żal, czy ci nie żal? 
+Hej, hej góralu, 
+Wracaj do hal. 
+Hej, hej góralu, 
+Czy ci nie żal, czy ci nie żal? 
+Hej, hej góralu, 
+Wracaj do hal. 
+
+Mówi wuj do wuja, 
+Mój ty drogi wuju, 
+A ja wiadro wody 
+Podnoszę na schody. 
+Jedzie Arab jedzie, 
+Wielbłąd pod nim hasa, 
+Arab se ogląda 
+Swojego wielbłąda. 
+
+Hej, hej góralu, 
+Czy ci nie żal, czy ci nie żal? 
+Hej, hej góralu, 
+Wracaj do hal. 
+Hej, hej góralu, 
+Czy ci nie żal, czy ci nie żal? 
+Hej, hej góralu, 
+Wracaj do hal. 
+
+Hej, hej góralu, 
+Czy ci nie żal, czy ci nie żal? 
+Hej, hej góralu, 
+Wracaj do hal. 
+Hej, hej góralu, 
+Czy ci nie żal, czy ci nie żal? 
+Hej, hej góralu, 
+Wracaj do hal. 
+
+`
+        },
+
+        {
+        title: "015 I jo se tyż musioł",
+        lyrics: 
+`
+Już nie będę taka głupia 
+Jak w zeszłą niedzielę. 
+Chłopcy ze mnie kieckę zdjęli, 
+A ja stałam jak ciele. 
+
+I jo se musiała, 
+Bo mi się rusała. 
+Hej mości panowie 
+Chusteczka na głowie. 
+I jo se tyż musioł, 
+Bo mi sie porusoł. 
+Hej mości panowie 
+Kapelusz na głowie. 
+
+Ona ciągnie za onego, 
+A ja ją za one. 
+Ona ciągnie za gawrona, 
+A ja ją za wronę. 
+
+I jo se tyż musioł, 
+Bo mi sie porusoł. 
+Hej mości panowie 
+Kapelusz na głowie. 
+I jo se musiała, 
+Bo mi się rusała. 
+Hej mości panowie 
+Chusteczka na głowie. 
+Krakowiaka zamia tańczyć, 
+To ładna zabawa. 
+Siedmiu chłopców co noc kochać, 
+Jeszcze lepsza sprawa. 
+
+I jo se musiała, 
+Bo mi się rusała. 
+Hej mości panowie 
+Chusteczka na głowie. 
+I jo se tyż musioł, 
+Bo mi sie porusoł. 
+Hej mości panowie 
+Kapelusz na głowie. 
+
+Od Rzeszowa leci owca, 
+A baranek za nią. 
+Kiedy owca se przystaje 
+To baranek na nią. 
+
+I jo se tyż musioł, 
+Bo mi sie porusoł. 
+Hej mości panowie 
+Kapelusz na głowie. 
+I jo se musiała, 
+Bo mi się rusała. 
+Hej mości panowie 
+Chusteczka na głowie. 
+Świeci księżyc za chmurami 
+Na niebie lśnią gwiazdy. 
+Hankę tylko jeden kocha, 
+A mnie kocha każdy. 
+
+I jo se musiała, 
+Bo mi się rusała. 
+Hej mości panowie 
+Chusteczka na głowie. 
+I jo se tyż musioł, 
+Bo mi sie porusoł. 
+Hej mości panowie 
+Kapelusz na głowie. 
+
+Ojciec orał i ja orał, 
+Obaśmy orali. 
+Ojciec pierdnął, jam poprawił 
+Pług żeśmy urwali 
+
+I jo se musiała, 
+Bo mi się rusała. 
+Hej mości panowie 
+Chusteczka na głowie. 
+I jo se tyż musioł, 
+Bo mi sie porusoł. 
+Hej mości panowie 
+Kapelusz na głowie. 
+
+.`
+        },
+
+
+        {
+        title: "016 Miała baba koguta",
+        lyrics: 
+`
+Miała baba koguta, koguta, koguta
+Wsadziła go do buta, do buta hej!
+O, mój miły kogucie, kogucie
+Kogucie, kogucie, kogucie, kogucie
+Jakże ci tam w tym bucie, w tym bucie
+W tym bucie, w tym bucie jest?
+
+Miała baba indora, indora, indora
+Wsadziła go do wora, do wora hej!
+O, mój miły indorze, indorze
+Indorze, indorze, indorze, indorze,
+Czy ci dobrze w tym worze, w tym worze
+W tym worze, w tym worze jest?
+
+Miała baba barana, barana, barana
+Wsadziła go do siana, do siana hej!
+O, mój miły baranie, baranie
+Baranie, baranie, baranie, baranie
+Czy ci dobrze w tym sianie, w tym sianie
+W tym sianie, w tym sianie jest?
+
+Miała baba koguta, koguta, koguta
+Wsadziła go do buta, do buta hej!
+O, mój miły kogucie, kogucie
+Kogucie, kogucie, kogucie, kogucie
+Jakże ci tam w tym bucie, w tym bucie
+W tym bucie, w tym bucie jest?
+
+`
+        },
+
+        {
+        title: "017 Pocałuj mnie mój kochany",
+        lyrics: 
+`
+Jest już w pełni ciemna noc,
+Wszystkie panny poszły spać,
+Tylko jedna mała miss,
+Przy księżycu pisze list...
+
+Wracaj, miły, kochaj mnie,
+Bo mi się już płakać chce,
+Moje serce wciąż do ciebie drży.
+
+Pocałuj mnie, mój kochany,
+Na dobranoc bajkę powiedz mi,
+Pocałuj mnie, mój kochany
+I zaśpiewaj, lulaj, lulaj mi.
+
+Pocałuj mnie, mój kochany,
+Na dobranoc bajkę powiedz mi,
+Pocałuj mnie, mój kochany
+I zaśpiewaj, lulaj, lulaj mi.
+
+W nocy tak cichutko spała,
+Gdy się go nie spodziewała,
+Nad łóżeczkiem pochylony,
+Stał jej miły, narzeczony!
+
+Ona oczka otworzyła
+I za szyję go chwyciła,
+Do serduszka przytuliła się.
+
+Pocałuj mnie, mój kochany,
+Na dobranoc bajkę powiedz mi,
+Pocałuj mnie, mój kochany
+I zaśpiewaj, lulaj, lulaj mi.
+
+Pocałuj mnie, mój kochany,
+Na dobranoc bajkę powiedz mi,
+Pocałuj mnie, mój kochany
+I zaśpiewaj, lulaj, lulaj mi.
+
+Pocałuj mnie, mój kochany,
+Na dobranoc bajkę powiedz mi,
+Pocałuj mnie, mój kochany
+I zaśpiewaj, lulaj, lulaj mi.
+
+Pocałuj mnie, mój kochany,
+Na dobranoc bajkę powiedz mi,
+Pocałuj mnie, mój kochany
+I zaśpiewaj, lulaj, lulaj mi.
+
+.`
+        },
+
+
+        {
+        title: "018 Maryjanka",
+        lyrics: 
+`
+Osiemnaście wiosenek miała
+Oczy niebieskie, bląd własy
+Marianką sie nazwała
+Oczy niebieskie, bląd własy
+Marianką sie nazwała
+
+
+Maryjanka raz o północy
+Spotkała chłopca takiego,
+Który miał czarne oczy.
+Spotkała chłopca takiego,
+Który miał czarne oczy.
+
+Czarne oczy, słodkie usteczka,
+Od pierwszej chwili poznania
+Kochała go dzieweczka.
+Od pierwszej chwili poznania
+Kochała go dzieweczka.
+
+Tak go znała, listy pisała:
+Przyjdź o dziewiątej godzinie,
+Będę na cię czekała
+Przyjdź o dziewiątej godzinie,
+Będę na cię czekała
+
+Janek przyszedł, wziął ją w ramiona
+Ona mu rzekła nieśmiało:
+Janku, jam twoja żona.
+Ona mu rzekła nieśmiało:
+Janku, jam twoja żona.
+
+Lecz niedługo w tym szczęściu trwali,
+Bo kochanemu Jankowi
+Do wojska iść kazali.
+Bo kochanemu Jankowi
+Do wojska iść kazali.
+
+Janek poszedł, kapralem został
+I w pierwszej chwili bojowej
+Trzy kule w piersi dostał.
+I w pierwszej chwili bojowej
+Trzy kule w piersi dostał.
+
+Maryjanka, gdy list czytała,
+Padła na ziemie zemdlona:
+Janku, jam cię kochała.
+Padła na ziemie zemdlona:
+Janku, jam cię kochała.
+
+`
+        },
+
+        {
+        title: "019 Ja do lasu nie pojadę",
+        lyrics: 
+`
+Ja do lasu nie pojadę, 
+Niech se jedzie łojciec som, 
+Ja se wolę potańcować, 
+Bo tam ładne panny są. 
+
+Ja do lasu nie pojadę, 
+Niech se jedzie łojciec som, 
+Ja se wolę potańcować, 
+Bo tam ładne panny są. 
+
+Ja do lasu nie pojadę, 
+Bo ja mała chłopczyna, 
+Drzewo by mnie przywaliło, 
+Płakałaby dziewczyna. 
+
+Ja do lasu nie pojadę, 
+Bo ja mała chłopczyna, 
+Drzewo by mnie przywaliło, 
+Płakałaby dziewczyna. 
+
+Ja do lasu nie pojadę, 
+Bo ja wilków się boję, 
+Wolę kupić buteleczkę, 
+Iść do dziewczyny swojej. 
+
+Ja do lasu nie pojadę, 
+Bo ja wilków się boję, 
+Wolę kupić buteleczkę, 
+Iść do dziewczyny swojej. 
+Hiuuu! 
+
+Ja do lasu nie pojadę, 
+Niech pojedzie za mnie brat, 
+Ja ze swoją ukochaną 
+W szeroki wyruszę świat. 
+
+Ja do lasu nie pojadę, 
+Niech pojedzie za mnie brat, 
+Ja ze swoją ukochaną 
+W szeroki wyruszę świat. 
+Juuuuh!!! Hu! Hu! Hu! Hu! 
+
+.`
+        },
+
+
+        {
+        title: "020 Zielone włoskie orzechy",
+        lyrics: 
+`
+Zielone, włoskie orzechy, 
+Zielone, włoskie orzechy, 
+Ni ma z baciara pociechy, 
+Ni ma z baciara pociechy. 
+
+Zielone, włoskie orzechy, 
+Ni ma z baciara pociechy, 
+Ni ma z baciara pociechy. 
+
+Popatrz jak pije, tańcuje, 
+Popatrz jak pije, tańcuje, 
+Jak przyjdzie nocka, wędruje, 
+Jak przyjdzie nocka, wędruje. 
+
+Popatrz jak pije, tańcuje, 
+Jak przyjdzie nocka, wędruje, 
+Jak przyjdzie nocka, wędruje. 
+
+Koszula na nim stargano, 
+Koszula na nim stargano, 
+Cztery niedziele nie prano, 
+Cztery niedziele nie prano. 
+
+Koszula na nim stargano, 
+Cztery niedziele nie prano, 
+Cztery niedziele nie prano. 
+
+Cztery niedziele, dziś piątą, 
+Cztery niedziele, dziś piątą, 
+Przez tę baciarkę przeklętą, 
+Przez tę baciarkę przeklętą. 
+
+Cztery niedziele, dziś piątą, 
+Przez tę baciarkę przeklętą, 
+Przez tę baciarkę przeklętą. 
+
+Zielone, włoskie orzechy, 
+Zielone, włoskie orzechy, 
+Ni ma z baciara pociechy, 
+Ni ma z baciara pociechy. 
+
+Zielone, włoskie orzechy, 
+Ni ma z baciara pociechy, 
+Ni ma z baciara pociechy. 
+`
+        },
+
+        {
+        title: "021 Sama sobie włóż",
+        lyrics: 
+`
+Ty sobie sama, sama włóż, 
+Bo ja nie mogę. 
+Ty sobie sama, sama włóż, 
+Bo ja za stary już. 
+
+Na stole stoi 
+Pół litra wódki, 
+Ogór kiszony 
+Śledzik malutki. 
+
+Ty sobie sama, sama włóż, 
+Bo ja nie mogę już. 
+Ty sobie sama, sama włóż 
+Bucik na nogę. 
+
+Sąsiad nam śpiewa już 
+Te stare nutki, 
+A babka krzyczy wciaż 
+Nalej mi wódki. 
+
+Ty sobie sama, sama włóż, 
+Bo ja nie mogę już. 
+Ty sobie sama, sama włóż 
+Bucik na nogę. 
+Ty sobie sama, sama włóż, 
+Bo ja nie mogę już. 
+Ty sobie sama, sama włóż 
+Bucik na nogę. 
+
+Ja lubię szybki rytm, 
+Dziki, szalony. 
+Ja lubię nocny szał 
+I cudze żony. 
+
+Ty sobie sama, sama włóż, 
+Bo ja nie mogę już. 
+Ty sobie sama, sama włóż 
+Bucik na nogę. 
+Ty sobie sama, sama włóż, 
+Bo ja nie mogę już. 
+Ty sobie sama, sama włóż 
+Bucik na nogę. 
+
+Na łóżku leży 
+Goła Grażyna, 
+Uśmiech ma słodki 
+Jak miód, malina. 
+
+Ty sobie sama, sama włóż, 
+Bo ja nie mogę już. 
+Ty sobie sama, sama włóż 
+Bucik na nogę. 
+Ty sobie sama, sama włóż, 
+Bo ja nie mogę już. 
+Ty sobie sama, sama włóż 
+Bucik na nogę. 
+.`
+        },
+
+
+        {
+        title: "022 Marysiu buzi daj ",
+        lyrics: 
+`
+Marysiu, buzi daj, 
+Mamy się nie pytaj, 
+Bo mama tak robiła, 
+Gdy jeszcze młoda była. 
+Marysiu buzi daj, 
+Mamy się nie pytaj, 
+Bo mama tak robiła 
+Za młodych lat. 
+
+Mówi mama, mówi mama, mówi mi: 
+Żaden chłopiec nie zastąpi mamy ci. 
+Widzi mama, widzi mama, ja to wiem, 
+Ale słodkich ust chłopaka bardzo chcę. 
+
+Marysiu, buzi daj, 
+Mamy się nie pytaj, 
+Bo mama tak robiła, 
+Gdy jeszcze młoda była. 
+Marysiu buzi daj, 
+Mamy się nie pytaj, 
+Bo mama tak robiła 
+Za młodych lat. 
+
+Mam ja dziewczę, mam ja dziewczę przepiękne, 
+Ja ją kocham, ja ją kocham ona mnie. 
+Chciałbym ja ją, chciałbym ja ją bardzo mieć, 
+Ale nie wiem czy też ona będzie chcieć. 
+
+Marysiu, buzi daj, 
+Mamy się nie pytaj, 
+Bo mama tak robiła, 
+Gdy jeszcze młoda była. 
+Marysiu buzi daj, 
+Mamy się nie pytaj, 
+Bo mama tak robiła 
+Za młodych lat. 
+
+Mój sąsiad ranem myśli, jak 
+Mieć kobietę piękną tak, 
+Wpadł na pomysł w końcu, że 
+Do takiej wybierze się. 
+
+I poszedł szybko pod jej dom, 
+Piękne dziewczę, woła on, 
+Przed okienkiem stojąc jej 
+Wnet zakochuje się. 
+
+Marylu, Marylu, 
+Ty takie piękne ciało masz, 
+(Ciało masz) 
+Czy znak mi jakiś dasz? 
+Czy dziś ochotę masz? 
+Marylu, Marylu, 
+O tobie marzy cała wieś, 
+(Cała wieś) 
+Ty przecież o tym wiesz, 
+Ja czekam tu. 
+
+Pokochał wtedy całkiem ją, 
+Chciał za żonę pojąć swą, 
+W każdy dzień z bukietem róż 
+Był przed nią rankiem już. 
+
+I ponad miesiąc chodził tak, 
+Z nadzieją czekał na jej znak, 
+A gdy miał już tego dość, 
+Zaśpiewał jeszcze coś. 
+
+Marylu, Marylu, 
+Ty takie piękne ciało masz, 
+(Ciało masz) 
+Czy znak mi jakiś dasz? 
+Czy dziś ochotę masz? 
+Marylu, Marylu, 
+O tobie marzy cała wieś, 
+(Cała wieś) 
+Ty przecież o tym wiesz, 
+Ja czekam tu. 
+`
+        },
+
+
+        {
+        title: "023 Boże, jak ja lubię pulchne babeczki",
+        lyrics: 
+`
+Boże, jak ja lubię pulchne babeczki, 
+Jak słodkie maliny ich krągłe dupeczki. 
+Ogromne piersi, nimi się owinę, 
+Przy takiej kobicie ja nigdy nie zginę. 
+
+Biodra szerokie jak fale na Wiśle, 
+Gdy biegnie ulicą, to z drzew lecą liście. 
+Uśmiech jak słońce, policzki rumiane, 
+Z taką kobitą życie jest wygrane. 
+
+Boże, jak ja lubię pulchne babeczki, 
+Jak słodkie maliny ich krągłe dupeczki. 
+Ogromne piersi, nimi się owinę, 
+Przy takiej kobicie ja nigdy nie zginę. 
+
+Ręce jak skrzydła, przytulą od razu, 
+Ciepło jej serca nie zna zakazów. 
+Kiedy się śmieje, świat wokół rozkwita, 
+Taką kobitę każdy chłop powita. 
+
+Boże, jak ja lubię pulchne babeczki, 
+Jak słodkie maliny ich krągłe dupeczki. 
+Ogromne piersi, nimi się owinę, 
+Przy takiej kobicie ja nigdy nie zginę. 
+
+Maryśka tańczy, spódnica się kiwa, 
+Dupka okrągła jak beczka od piwa. 
+Kasia i Asia w kółeczku się kręcą, 
+Jak skaczą do góry, to ściany się trzęsą. 
+
+Boże, jak ja lubię pulchne babeczki, 
+Jak słodkie maliny ich krągłe dupeczki. 
+Ogromne piersi, nimi się owinę, 
+Przy takiej kobicie ja nigdy nie zginę. 
+.`
+        },
+
+
+        {
+        title: "024 Piosenka pożegnalna",
+        lyrics: 
+`
+Tak niedawno żeśmy się spotkali, 
+A już pożegnania przyszedł czas. 
+Tyleśmy ze sobą przeżywali, 
+Dzisiaj już wspomnienia łączą nas. 
+
+My tą piosenką pożegnamy was. 
+Niech ta piosenka przypomina nas, 
+Gdy usłyszycie tej melodii ton, 
+Niech w naszych sercach radość niesie on. 
+
+I choć w życiu przyjdą chwile smutne, 
+I choć w życiu przyjdą chwile złe. 
+My wspominać was będziemy mile, 
+Pozdrowienia przesyłając swe. 
+
+My tą piosenką pożegnamy was. 
+Niech ta piosenka przypomina nas, 
+Gdy usłyszycie tej melodii ton, 
+Niech w naszych sercach radość niesie on. 
+
+Życie daje nam uśmiechu tyle, 
+Tyle szczęścia i radosnych chwil. 
+Trzeba zapamiętać każdą chwilę, 
+I zapomnieć, że istnieją łzy. 
+
+My tą piosenką pożegnamy was. 
+Niech ta piosenka przypomina nas, 
+Gdy usłyszycie tej melodii ton, 
+Niech w naszych sercach radość niesie on. 
+
+I choć smutek, żal ci serce targa, 
+W oku twoim niech nie zalśni łza. 
+Bo nikt nie rozumie co to skarga, 
+Trzeba śmiać się, chociaż serce łka. 
+
+My tą piosenką pożegnamy was. 
+Niech ta piosenka przypomina nas, 
+Gdy usłyszycie tej melodii ton, 
+Niech w naszych sercach radość niesie on. 
+
+Gdy usłyszycie tej melodii ton, 
+Niech w naszych sercach radość niesie on. 
+`
+        },
+
+        {
+        title: "025 Czerwone i bure",
+        lyrics: 
+`
+Latają dziewczyny 
+Za moją osobą, 
+A ja taki głupi, 
+Za tobą, za tobą 
+Kupują chłopaki 
+Łóżka pozłacane, 
+A ja z tobą wolę 
+W pokrzywach, na sianie 
+
+Czerwone i bure i bure, 
+Chodź ze mną na górę na górę, 
+Dam ci klucz od bramy, 
+Tam się pokochamy. 
+Czerwone i bure i bure, 
+Chodź ze mną na górę na górę, 
+Dam ci klucz od bramy, 
+Tam się pokochamy. 
+
+Jak ten Casanova 
+Mówiłeś mi stale, 
+Prosiłeś, zwodziłeś 
+Póki mnie nie miałeś. 
+Mówiłeś pazerny, 
+Że mi będziesz wierny, 
+A ty żeś burasie 
+Wyburasił Kasię. 
+
+Czerwone i bure i bure, 
+Chodź ze mną na górę na górę, 
+Dam ci klucz od bramy, 
+Tam się pokochamy. 
+Czerwone i bure i bure, 
+Chodź ze mną na górę na górę, 
+Dam ci klucz od bramy, 
+Tam się pokochamy. 
+
+Teraz wódkę pijesz, 
+Śmiejesz się wesoły, 
+Jak nie będziesz wierny 
+Utnę ci dzyndzoły. 
+Nie będę, nie będę 
+Po tobie płakała, 
+Będę wino piła, 
+Chłopakom dawała. 
+
+Czerwone i bure i bure, 
+Chodź ze mną na górę na górę, 
+Dam ci klucz od bramy, 
+Tam się pokochamy. 
+Czerwone i bure i bure, 
+Chodź ze mną na górę na górę, 
+Dam ci klucz od bramy, 
+Tam się pokochamy. 
+
+Czerwone i bure i bure, 
+Chodź ze mną na górę na górę, 
+Dam ci klucz od bramy, 
+Tam się pokochamy. 
+Czerwone i bure i bure, 
+Chodź ze mną na górę na górę, 
+Dam ci klucz od bramy, 
+Tam się pokochamy. 
+.`
+        },
+
+       {
+        title: "026 Gdybym wróżką była",
+        lyrics: 
+`
+Gdybym wróżką była
+Czarować umiała
+Tobym Twoje serce
+Tak zaczarowała
+
+Aby w dzień i w nocy
+Tylko dla mnie biło
+Miałabym na zawsze
+Twoją wielką miłość
+
+Ogłoszenie, ogłoszenie
+Kupię różczkę po przecenie
+Chociaż będzie używana
+I troszeczkę podrapana   
+
+Ogłoszenie, ogłoszenie
+Kupię różczkę po przecenie
+Ja nie będę się targować
+Bo chce sobie poczarować
+
+Gdybym wróżką była
+Czarować umiała
+Tobym przez noc jedną
+Świat zaczarowała
+
+Żeby już od rana
+Słoneczko świeciło
+W oczach ludzi radość
+W sercach tylko miłość
+
+Ogłoszenie, ogłoszenie
+Kupię różczkę po przecenie
+Chociaż będzie używana
+I troszeczkę podrapana  
+
+Ogłoszenie, ogłoszenie
+Kupię różczkę po przecenie
+Ja nie będę się targować
+Bo chce sobie poczarować
+
+Ja wróżką nie jestem 
+Różczki nie dostałam
+Pisząc ogłoszenie
+Sobie żartowałam
+
+Ciągle chce coś zmieniać
+Choć nikt mi nie karze
+Wciąż byjam w obłokach
+i go nie wyraże
+
+Ogłoszenie, ogłoszenie
+Kupię różczkę po przecenie
+Chociaż będzie używana
+I troszeczkę podrapana  
+
+Ogłoszenie, ogłoszenie
+Kupię różczkę po przecenie
+Ja nie będę się targować
+Bo chce sobie poczarować
+
+Ogłoszenie, ogłoszenie
+Kupię różczkę po przecenie
+Chociaż będzie używana
+I troszeczkę podrapana  
+
+Ogłoszenie, ogłoszenie
+Kupię różczkę po przecenie
+Ja nie będę się targować
+Bo chce sobie poczarować
+`
+        },
+
+        {
+        title: "027 Słoneczko na zachodzie",
+        lyrics: 
+`
+Słoneczko na zachodzie, 
+Dziewczyno odprowadź mnie, 
+Odprowadź mnie za las, 
+Daj buzi jeszcze raz 
+I tak się rozejdziemy. 
+Odprowadź mnie za las, 
+Daj buzi jeszcze raz 
+I tak się rozejdziemy. 
+
+A jak się rozchodzili, 
+Oboje smutni byli, 
+Razem do jednego fartuszka białego 
+Swe oczka wycierali. 
+Razem do jednego fartuszka białego 
+Swe oczka wycierali. 
+
+Jestem syn organisty 
+I do wojska iść muszę, 
+Kościółek, organy, mój boże kochany 
+Ja pozostawić muszę. 
+Kościółek, organy, mój boże kochany 
+Ja pozostawić muszę.
+ 
+Ja jestem syn kowala 
+I do wojska iść muszę, 
+Obcęgi i kleszcze, i to ładne dziewczę 
+Ja pozostawić muszę. 
+Obcęgi i kleszcze, i to ładne dziewczę 
+Ja pozostawić muszę. 
+
+Ja jestem syn rzeźnika 
+I do wojska iść muszę, 
+Kiełbasy, szyneczki i ładne dzieweczki 
+Ja pozostawić muszę. 
+Kiełbasy, szyneczki i ładne dzieweczki 
+Ja pozostawić muszę. 
+.`
+        },
+
+
+        {
+        title: "028 Wysoki zameczek",
+        lyrics: 
+`
+Wysoki zameczek jeszcze go murują. 
+Mam ładną dziewczynę, ale mi ją psują. 
+Wysoki zomeczku nie daj się murować. 
+Ty ładno dziewczyno nie daj się buntować. 
+Wysoki zomeczku nie daj się murować. 
+Ty ładno dziewczyno nie daj się buntować.
+ 
+Nie bede robiła pójdę z cyganami. 
+Tam sobie usiądę w cieniu pod wierzbami 
+I będę paczała jak Jasio muruje. 
+Co ciegiełkę włoży to mnie pocałuje 
+I będę paczała jak Jasio muruje. 
+Co ciegiełkę włoży to mnie pocałuje. 
+
+Iskierecka ognia gałązecka ziela. 
+Nikt nie będzie widział mojego wesela, 
+Bo moje wesele za górami będzie. 
+Na moim weselu siedmiu grajków będzie, 
+Bo moje wesele za górami będzie. 
+Na moim weselu siedmiu grajków będzie. 
+
+Będą i skrzypce, i basy, i harmonia. 
+Będzie tam kto żywy do rana wywijał. 
+Iskierecka ognia gałązecka ziela. 
+Nikt nie będzie widział mojego wesela. 
+Iskierecka ognia gałązecka ziela. 
+Nikt nie będzie widział mojego wesela. 
+`
+        },
+
+        {
+        title: "029 Wódko ma",
+        lyrics: 
+`
+Posłuchajcie ludzie opowieści mej 
+O butelce, która pokochała mnie. 
+Była piękna przeźroczysta, 
+A na imię miała czysta. 
+Ze czterdzieści procent miała może mniej. 
+
+Wódko ma, wódko ma, wódko ma, 
+Któż bez ciebie sobie w życiu radę da? 
+Jesteś miła chociaż żrąca, 
+Ale dobra i pachnąca 
+Ja bez ciebie nie potrafię dłużej żyć. 
+
+Wódko ma, wódko ma, wódko ma, 
+Któż bez ciebie sobie w życiu radę da? 
+Jesteś miła chociaż żrąca, 
+Ale dobra i pachnąca 
+Ja bez ciebie nie potrafię dłużej żyć. 
+
+Kiedy pierwszy raz poznałem zapach ten, 
+To odrazu zrozumiałem kocham cię. 
+Wziąłem kielich drżącą ręką, 
+Powiedziałaś mi butelko, powiedziałaś 
+Że ty także kochasz mnie. 
+
+Wódko ma, wódko ma, wódko ma, 
+Któż bez ciebie sobie w życiu radę da? 
+Jesteś miła chociaż żrąca, 
+Ale dobra i pachnąca 
+Ja bez ciebie nie potrafię dłużej żyć. 
+
+Wódko ma, wódko ma, wódko ma, 
+Któż bez ciebie sobie w życiu radę da? 
+Jesteś miła chociaż żrąca, 
+Ale dobra i pachnąca 
+Ja bez ciebie nie potrafię dłużej żyć. 
+
+Piję piwo, piję wino, piję miód, 
+Ale ciebie uznać muszę jako cud. 
+Cóż, że rano leczę kaca, 
+Gdy wieczorem smak powraca. 
+Na melinach mogę tylko dostać cię. 
+
+Wódko ma, wódko ma, wódko ma, 
+Któż bez ciebie sobie w życiu radę da? 
+Jesteś miła chociaż żrąca, 
+Ale dobra i pachnąca 
+Ja bez ciebie nie potrafię dłużej żyć. 
+.`
+        },
+
+
+        {
+        title: "030 Sąsiad",
+        lyrics: 
+`
+Miałam ja sąsiada, 
+Fajnego zza miedzy 
+Taki, co to w głowie 
+Już od dawna siedzi. 
+Ciągle tylko myślę 
+Jakby go tu zwabić, 
+Śrubkę gdzie przykręcić, 
+Albo gdzie co wsadzić. 
+
+Sąsiad to jest fajna sprawa 
+I wysłucha i pogada, 
+I jak trzeba przetka zlew, 
+Taki już uczynny jest. 
+Sąsiad to jest fajna sprawa, 
+Z nim to super jest zabawa, 
+Och jest. 
+
+Poszłam raz do lasu 
+I dzika spotkałam, 
+Omal ja zawału 
+Serca nie dostałam 
+I nagle zza drzewa 
+Sąsiad się pojawił, 
+Gołymi rękami 
+Z dzikiem się rozprawił. 
+
+Sąsiad to jest fajna sprawa 
+I wysłucha i pogada, 
+I jak trzeba przetka zlew, 
+Taki już uczynny jest. 
+Sąsiad to jest fajna sprawa, 
+Z nim to super jest zabawa, 
+Och jest. 
+
+Wszystko tak zarosło, 
+Liście lecą z drzewa, 
+Tak to już jest na wsi, 
+Co chwilę coś trzeba, 
+Ale ja nikogo 
+Nie muszę się prosić, 
+Do mnie wpada sąsiad 
+Trawkę mi przykosić. 
+
+Sąsiad to jest fajna sprawa 
+I wysłucha i pogada, 
+I jak trzeba przetka zlew, 
+Taki już uczynny jest. 
+Sąsiad to jest fajna sprawa, 
+Z nim to super jest zabawa, 
+Och jest. 
+
+Raz mi się zachciało 
+Ciasta drożdżowego, 
+Otwieram lodówkę, 
+Nie mam jaj do tego. 
+Sąsiad już ochoczo 
+Służy mi pomocą, 
+Dwa ci mogę przynieść, 
+Ale ciemną nocą. 
+
+Sąsiad to jest fajna sprawa 
+I wysłucha i pogada, 
+I jak trzeba przetka zlew, 
+Taki już uczynny jest. 
+Sąsiad to jest fajna sprawa, 
+Z nim to super jest zabawa, 
+Och jest. 
+`
+        },
+
+        {
+        title: "031 Na środku pola",
+        lyrics: 
+`
+Na środku pola 
+Stoi topola. 
+Powiedzże mi moja miła 
+Czy będziesz moja? 
+Powiedzże mi moja miła 
+Czy będziesz moja? 
+
+Czy będziesz moja, 
+Czy mi rączkę dasz 
+I ten wianek z rozmarynu 
+Co na głowie masz? 
+I ten wianek z rozmarynu 
+Co na głowie masz? 
+
+Janku, Janku mój, 
+Tyś mi najmilszy, 
+Tobie oddam mój wianeczek 
+W kościele na mszy. 
+Tobie oddam mój wianeczek 
+W kościele na mszy. 
+
+Tam nam będą grać 
+I ładnie śpiewać, 
+A my dwoje zakochani 
+Będziemy ślub brać. 
+A my dwoje zakochani 
+Będziemy ślub brać. 
+
+Na środku pola 
+Stoi topola. 
+Powiedzże mi moja miła 
+Czy będziesz moja? 
+Powiedzże mi moja miła 
+Czy będziesz moja? 
+.`
+        },
+
+
+        {
+        title: "032 Pognała wołki",
+        lyrics: 
+`
+Pognała wołki na Bukowinę, 
+Wzięła ze sobą skrzypki jedyne 
+l grała, śpiewała, 
+Swoje siwe, siwe wołki pasała. 
+l grała, śpiewała, 
+Swoje siwe, siwe wołki pasała. 
+
+Pasła je, pasła, aż pogubiła, 
+Cóż ja, nieszczęsna, będę robiła? 
+Więc chodzi i płacze, 
+Ja już swoje siwe wołki potracę. 
+Więc chodzi i płacze, 
+Ja już swoje siwe wołki potracę. 
+
+Usłyszał Jasio płacz, narzekanie, 
+Przyleciał do niej na to błaganie. 
+Dziewczyno, cóż ci to, 
+Pewnie twoje siwe wołki zabito. 
+Dziewczyno, cóż ci to, 
+Pewnie twoje siwe wołki zabito. 
+
+O, gdybyś moje wołki odnalazł, 
+Dałabym ja ci buziaka zaraz. 
+Oj zaraz, oj zaraz, 
+Siedemdziesiąt siedem razy, raz po raz. 
+Oj zaraz, oj zaraz, 
+Siedemdziesiąt siedem razy, raz po raz. 
+
+Poleciał Jasio na Bukowinę, 
+Odnalazł wołki, prosił dziewczynę, 
+Dziewczyno, wołki masz, 
+Obiecałaś dać buziaka, daj zaraz. 
+Dziewczyno, wołki masz, 
+Obiecałaś dać buziaka, daj zaraz. 
+`
+        },
+
+        {
+        title: "033 Oj mama mamo",
+        lyrics: 
+`
+Cyganki w swych spódnicach 
+Się kręcą dookoła, 
+Ja kręcić się nie mogę, 
+No cóż, no trudno, szkoda. 
+
+Oj, mamo, mamo, mamo, 
+Ja kocham się w cyganie, 
+Chcę zostać cyganeczką 
+I tańczyć cały ranek. 
+Oj, mamo, mamo, mamo, 
+Ja kocham się w cyganie, 
+Chcę zostać cyganeczką 
+I tańczyć cały ranek. 
+
+Cyganki wciąż śpiewają, 
+Cyganie przygrywają. 
+Ja śpiewać tak nie mogę, 
+No cóż posłucham trochę. 
+
+Oj, mamo, mamo, mamo, 
+Ja kocham się w cyganie, 
+Chcę zostać cyganeczką 
+I tańczyć cały ranek. 
+Oj, mamo, mamo, mamo, 
+Ja kocham się w cyganie, 
+Chcę zostać cyganeczką 
+I tańczyć cały ranek. 
+
+Cyganki odjeżdżają, 
+Do wozów swych wsiadają. 
+Ja z nimi chcę pojechać 
+Tam, gdzie ich konie stają. 
+
+Oj, mamo, mamo, mamo, 
+Ja kocham się w cyganie, 
+Chcę zostać cyganeczką 
+I tańczyć cały ranek. 
+Oj, mamo, mamo, mamo, 
+Ja kocham się w cyganie, 
+Chcę zostać cyganeczką 
+I tańczyć cały ranek. 
+
+Cyganki w swych spódnicach 
+Się kręcą dookoła, 
+Ja kręcić się nie mogę, 
+No cóż, no trudno, szkoda. 
+
+Oj, mamo, mamo, mamo, 
+Ja kocham się w cyganie, 
+Chcę zostać cyganeczką 
+I tańczyć cały ranek. 
+Oj, mamo, mamo, mamo, 
+Ja kocham się w cyganie, 
+Chcę zostać cyganeczką 
+I tańczyć cały ranek. 
+.`
+        },
+
+
+        {
+        title: "034 Zabrałaś serce moje",
+        lyrics: 
+`
+Na morzu burza hula 
+I leje, leje deszcz, 
+Tęsknota mnie otula 
+I jest mi bardzo źle. 
+
+Zabrałaś serce moje, 
+Zabrałaś moje sny, 
+A mi pozostawiłaś 
+Te łzy, gorące łzy. 
+Zabrałaś serce moje, 
+Zabrałaś moje sny, 
+A mi pozostawiłaś 
+Te łzy, gorące łzy. 
+
+A mi jest szkoda lata 
+I pąków białych róż, 
+Tęsknota mnie otacza 
+I ciebie nie ma już. 
+
+Zabrałaś serce moje, 
+Zabrałaś moje sny, 
+A mi pozostawiłaś 
+Te łzy, gorące łzy. 
+Zabrałaś serce moje, 
+Zabrałaś moje sny, 
+A mi pozostawiłaś 
+Te łzy, gorące łzy.
+ 
+Gorąca fala marzeń 
+Wygasa aż do dna. 
+Ja wciąż o tobie marzę 
+I wciąż mi ciebie brak. 
+
+Zabrałaś serce moje, 
+Zabrałaś moje sny, 
+A mi pozostawiłaś 
+Te łzy, gorące łzy. 
+Zabrałaś serce moje, 
+Zabrałaś moje sny, 
+A mi pozostawiłaś 
+Te łzy, gorące łzy. 
+
+Po latach jestem z tobą 
+Całuję usta twe 
+I wiem, że ty mnie kochasz, 
+Ja bardzo kocham cię. 
+
+Oddałaś serce moje, 
+Oddałaś moje sny, 
+I ze mną już zostaniesz, 
+Ja zetrę wszystkie łzy. 
+Oddałaś serce moje, 
+Oddałaś moje sny, 
+I ze mną już zostaniesz, 
+Ja zetrę wszystkie łzy. 
+`
+        },
+
+        {
+        title: "035 Z tamtej strony jeziora",
+        lyrics: 
+`
+Z tamtej strony jeziora 
+Stoi lipka zielona, 
+A na tej lipce, 
+Na tej zieloniutkiej 
+Trzej ptaszkowie śpiewają. 
+A na tej lipce, 
+Na tej zieloniutkiej 
+Trzej ptaszkowie śpiewają. 
+
+Nie byli to ptaszkowie, 
+Jeno trzej braciszkowie, 
+Co się spierali 
+O jedną dziewczynę, 
+Który ci ją dostanie. 
+Co się spierali 
+O jedną dziewczynę, 
+Który ci ją dostanie. 
+
+Jeden mówi, tyś moja, 
+Drugi mówi, jak Bóg da, 
+A trzeci mówi, 
+Moja najmilejsza 
+Czemu żeś mi tak smutna. 
+A trzeci mówi, 
+Moja najmilejsza 
+Czemu żeś mi tak smutna. 
+
+Jakże nie mam smutna być, 
+Za starego każą iść. 
+Czasu niewiele, 
+Jeszcze dwie niedziele 
+Mogę miły z tobą być. 
+Czasu niewiele, 
+Jeszcze dwie niedziele 
+Mogę miły z tobą być. .`
+        },
+
+
+        {
+        title: "036 Stoi w polu grusza",
+        lyrics: 
+`
+Stoi w polu grusza, 
+Słodkie grusze rodzi. 
+Powiedz, powiedz moja miła, 
+Kto do ciebie chodzi. 
+Powiedz, powiedz moja miła, 
+Kto do ciebie chodzi. 
+
+Nikt do mnie nie chodzi 
+I chodził nie będzie. 
+Tylko ten mój najmilejszy 
+Czasem do mnie przyjdzie. 
+Tylko ten mój najmilejszy 
+Czasem do mnie przyjdzie. 
+Mówiła mi mama 
+Nie chodź córuś sama. 
+Jak sama będziesz chodziła, 
+To będziesz bawiła. 
+Jak sama będziesz chodziła, 
+To będziesz bawiła. 
+
+Córka nie słuchała, 
+Z chłopcami chodziła. 
+Spotkała chłopca ładnego, 
+Jemu się oddała. 
+Spotkała chłopca ładnego, 
+Jemu się oddała. 
+Nie minął rok cały, 
+Ino trzy kwartały, 
+U córuś już na łóżeczku 
+Leży synek mały. 
+U córuś już na łóżeczku 
+Leży synek mały. 
+
+Matuś, moja matuś, 
+Naucz mnie powijać. 
+Mam teraz chłopca ładnego, 
+Los będzie nam sprzyjać. 
+Mam teraz chłopca ładnego, 
+Los będzie nam sprzyjać. 
+`
+        },
+
+        {
+        title: "037 Czerwona jarzębina",
+        lyrics: 
+`
+Czerwona jarzębina, 
+Szumiała gdy ujrzałam cię. 
+Pod czerwoną jarzębiną, 
+Stałeś ty obok mnie. 
+
+Jak czerwona, 
+Czerwona jarzębina, 
+Stałeś obok mnie. 
+Pod czerwoną, 
+Czerwoną jarzębiną 
+Całowałam cię. 
+
+Pod czerwoną jarzębiną, 
+Mile nam mijał czas. 
+Jej zielone, małe listki, 
+Czule wciąż tuliły nas. 
+
+Jak czerwona, 
+Czerwona jarzębina, 
+Stałeś obok mnie. 
+Pod czerwoną, 
+Czerwoną jarzębiną 
+Całowałam cię. 
+
+Aż jesień przekreśliła 
+Spędzone mile chwile te. 
+Czerwona jarzębina 
+Zaczęła gubić listki swe. 
+
+Zapłakała czerwona jarzębina, 
+Przepraszając nas 
+Mówiąc, że kiedy, 
+Że kiedy przyjdzie wiosna 
+Będzie tulić nas. 
+
+Jak czerwona, 
+Czerwona jarzębina, 
+Stałeś obok mnie. 
+Pod czerwoną, 
+Czerwoną jarzębiną 
+Całowałam cię. 
+.`
+        },
+
+
+        {
+        title: "038 12 Aniołków ",
+        lyrics: 
+`
+Dwanaście listeczków 
+Przy tej białej róży. 
+Dwanaście aniołków, 
+Dwanaście aniołków 
+Tobie dzisiaj służy. 
+Dwanaście aniołków, 
+Dwanaście aniołków 
+Tobie dzisiaj służy.
+ 
+Dałam Panu rączkę, 
+Ksiądz dał mi obrączkę. 
+Zalałam się łzami, 
+Zalałam się łzami 
+Przed jego oczami. 
+Zalałam się łzami, 
+Zalałam się łzami 
+Przed jego oczami. 
+
+O wianku wianeczku 
+Z białych róż utkany. 
+Bardziej ci mi go żal, 
+Bardziej ci mi go żal 
+Niż rodzonej mamy. 
+Bardziej ci mi go żal, 
+Bardziej ci mi go żal 
+Niż rodzonej mamy. 
+
+Bo z mamą rodzoną 
+Nie będę mieszkała. 
+Tylko z tobą Jasiu, 
+Tylko z tobą Jasiu 
+Bom ci ślubowała. 
+Tylko z tobą Jasiu, 
+Tylko z tobą Jasiu 
+Bom ci ślubowała. 
+
+Dałabym ci buzi, 
+Ale byś powiedział, 
+A ja bym tak chciała, 
+A ja bym tak chciała, 
+Żeby nikt nie wiedział. 
+A ja bym tak chciała, 
+A ja bym tak chciała, 
+Żeby nikt nie wiedział.
+`
+        },
+
+        {
+        title: "039 Paloma, Paloma",
+        lyrics: 
+`
+Gdy wieczór zapada 
+I ciemno się robi dokoła, 
+Ja biorę gitarę 
+I śpiewam o tobie Paloma. 
+Gdy wieczór zapada 
+I ciemno się robi dokoła, 
+Ja biorę gitarę 
+I śpiewam o tobie Paloma. 
+
+Paloma, Paloma, 
+Jak pięknie melodia ta płynie. 
+Paloma, paloma, 
+Ja śpiewam o swojej dziewczynie. 
+Paloma, Paloma, 
+Jak pięknie melodia ta płynie. 
+Paloma, paloma, 
+Ja śpiewam o swojej dziewczynie. 
+
+Gdy cię po raz pierwszy ujrzałem, 
+Ty moja dziewczyno, 
+To zaraz wiedziałem, 
+Że będziesz ty moją jedyną. 
+Gdy cię po raz pierwszy ujrzałem, 
+Ty moja dziewczyno, 
+To zaraz wiedziałem, 
+Że będziesz ty moją jedyną. 
+
+Paloma, Paloma, 
+Jak pięknie melodia ta płynie. 
+Paloma, paloma, 
+Ja śpiewam o swojej dziewczynie. 
+Paloma, Paloma, 
+Jak pięknie melodia ta płynie. 
+Paloma, paloma, 
+Ja śpiewam o swojej dziewczynie.
+ 
+Bo oczy masz piękne jak księżyc, 
+Jak gwiazdy na niebie. 
+Gdy patrzę w twe oczy, 
+Tak zawsze bym śpiewał dla ciebie. 
+Bo oczy masz piękne jak księżyc, 
+Jak gwiazdy na niebie. 
+Gdy patrzę w twe oczy, 
+Tak zawsze bym śpiewał dla ciebie. 
+
+Paloma, Paloma, 
+Jak pięknie melodia ta płynie. 
+Paloma, paloma, 
+Ja śpiewam o swojej dziewczynie. 
+Paloma, Paloma, 
+Jak pięknie melodia ta płynie. 
+Paloma, paloma, 
+Ja śpiewam o swojej dziewczynie. 
+
+Przy blasku księżyca szedł chłopak 
+Z dziewczyną daleko, 
+I w piersiach, i w sercach 
+Gorącą miłością przypiekło. 
+Przy blasku księżyca szedł chłopak 
+Z dziewczyną daleko, 
+I w piersiach, i w sercach 
+Gorącą miłością przypiekło. 
+
+Paloma, Paloma, 
+Jak pięknie melodia ta płynie. 
+Paloma, paloma, 
+Ja śpiewam o swojej dziewczynie. 
+Paloma, Paloma, 
+Jak pięknie melodia ta płynie. 
+Paloma, paloma, 
+Ja śpiewam o swojej dziewczynie.
+ 
+Te dźwięki kojące jej płyną 
+Po łące szeroko. 
+Ma miłość w mym sercu 
+Wyryta na zawsze głęboko. 
+Te dźwięki kojące jej płyną 
+Po łące szeroko. 
+Ma miłość w mym sercu 
+Wyryta na zawsze głęboko. 
+
+Paloma, Paloma, 
+Jak pięknie melodia ta płynie. 
+Paloma, paloma, 
+Ja śpiewam o swojej dziewczynie. 
+Paloma, Paloma, 
+Jak pięknie melodia ta płynie. 
+Paloma, paloma, 
+Ja śpiewam o swojej dziewczynie.
+ 
+Paloma, Paloma, 
+Jak pięknie melodia ta płynie. 
+Paloma, paloma, 
+Ja śpiewam o swojej dziewczynie. 
+Paloma, Paloma, 
+Jak pięknie melodia ta płynie. 
+Paloma, paloma, 
+Ja śpiewam o swojej dziewczynie. .`
+        },
+
+
+        {
+        title: "040 Hej bystra woda",
+        lyrics: 
+`
+Hej bystra woda, bystra wodzicka, 
+Pytało dziewce o Janicka. 
+Hej lesie ciemny, wirsku zielony, 
+Kaj mój Janicek umilony. 
+Hej lesie ciemny, wirsku zielony, 
+Kaj mój Janicek umilony. 
+
+Hej o Janicka nie pytaj dziewce, 
+Bo łon o Tobie słyseć nie chce. 
+Tyś go wydała łorawskim panom, 
+Teraz se roncek nie załamuj. 
+Tyś go wydała łorawskim panom, 
+Teraz se roncek nie załamuj. 
+
+Hej tam spod Tater, spod siwych Tater, 
+Hej podlotuje polny wiater. 
+Hej porokuje, leci z nowiną, 
+Że nasi idą ku dolinom. 
+Hej porokuje, leci z nowiną, 
+Że nasi idą ku dolinom. 
+`
+        },
+
+        {
+        title: "041 Janicek",
+        lyrics: 
+`
+Janicek trowke siece, 
+Kosa mu kosić nie kce. 
+Trowka się ogibo, 
+Janicek się dziwo, 
+Słonecko wysoko jes. 
+Trowka się ogibo, 
+Janicek się dziwo, 
+Słonecko wysoko jes. 
+
+A jak się rozchodzili 
+Oboje smutni byli. 
+Razem do jednego 
+Fartuska białego 
+Swe ocka wycierali. 
+Razem do jednego 
+Fartuska białego 
+Swe ocka wycierali. 
+
+Słonecko na zachodzie, 
+Ma miła, odprowadź mnie. 
+Odprowadź mnie za las, 
+Tam mi gembicki das, 
+Potym się rozejdziemy. 
+Odprowadź mnie za las, 
+Tam mi gembicki das, 
+Potym się rozejdziemy. 
+.`
+        },
+
+
+        {
+        title: "042 Złoty krążek",
+        lyrics: 
+`
+Kiedy stoję w pustym oknie 
+I latarni widzę blask, 
+Różne myśli mi do głowy 
+Wciąż przychodzą. 
+Kiedy deszcz jest, chciałam słońca, 
+Kiedy słońce, deszczu chcę, 
+Pytam siebie, co od losu można chcieć. 
+
+Gdy pomyślę znów o tobie, 
+Swoje serce łapię w sieć, 
+I przy sobie chciałam ciebie gdzieś tu mieć. 
+Żyję w nerwach, czas się dłuży, 
+I tak bardzo cieszę się, 
+Że to dziś już do ołtarza wiodę cię. 
+
+Ten krążek, złoty krążek, 
+Ten złocisty jego blask, 
+Ten okrągły jego kształt szczęście niesie. 
+Ten krążek, złoty krążek, 
+Dziś połączył serca dwa, 
+Dziś połączył dusze dwie już na wieki. 
+
+Już garnitur wisi w szafie 
+I wypustki widać dwie, 
+Mama krząta się po kuchni, serce płacze, 
+Przypomina sobie chwile, 
+Jak to dobrze było z nim, 
+Jak potrafił mi ozłocić moje życie. 
+
+Nagle w domu ktoś się zjawił: 
+Zaskrzypiały w kuchni drzwi. 
+I ujrzałeś w nich przepiękną moją postać, 
+Na mnie biała suknia cudna, 
+A na głowie welon był. 
+Teraz gotów byłeś z nią do ślubu iść. 
+
+Ten krążek, złoty krążek, 
+Ten złocisty jego blask, 
+Ten okrągły jego kształt szczęście niesie. 
+Ten krążek, złoty krążek, 
+Dziś połączył serca dwa, 
+Dziś połączył dusze dwie już na wieki. 
+`
+        },
+
+        {
+        title: "043 Chodziłek do ciebie",
+        lyrics: 
+`
+Chodziłek do ciebie, 
+Chodziłek do ciebie, 
+Zawsze i ochoczo. 
+Kiedy księżyc świecił, 
+Kiedy księżyc świecił 
+Gwiazdy migocą. 
+
+Tyś mnie wyzierała, 
+Łokienkiem wpuszczała, 
+Żeby twoja mama, 
+Żeby twoja mama 
+Nas nie uwidziała. 
+Tyś mnie wyzierała, 
+Łokienkiem wpuszczała, 
+Żeby twoja mama, 
+Żeby twoja mama 
+Nas nie uwidziała.
+ 
+Kiem u ciebie siedzioł, 
+Kiem u ciebie siedzioł, 
+Nocka krótka była. 
+Tak szybko minęła, 
+Tak szybko minęła 
+Jako jedna chwila. 
+
+Kiem łod ciebie wracoł 
+Słonecko wstawało, 
+A mi się do domu, 
+A mi się do domu 
+Jesce iść nie chciało. 
+Kiem łod ciebie wracoł 
+Słonecko wstawało, 
+A mi się do domu, 
+A mi się do domu 
+Jesce iść nie chciało. 
+
+Ty dziewcyno moja, 
+Ty dziewcyno moja 
+Nie bójze się mamy, 
+Wydej ty się za mnie, 
+Wydej ty się za mnie 
+Jo jest ci ładny. 
+
+Bedemy se razem 
+W każdą nockę bywać, 
+I się nie bedemy 
+I się nie bedemy 
+Mamy już łobawiać. 
+Bedemy se razem 
+W każdą nockę bywać, 
+I się nie bedemy 
+I się nie bedemy 
+Mamy już łobawiać. 
+.`
+        },
+
+
+        {
+        title: "044 Wisieneczka",
+        lyrics: 
+`
+Przyleciała kukułeczka 
+Z ogrodu, z ogrodu, 
+Obudziła corne ocka 
+Za młodu, za młodu 
+
+Wisieneczko czerwona, 
+Czerwieniuśka wisienka. 
+Będziesz kochał i całował, 
+Wtedy będę twoja. 
+Wisieneczko czerwona, 
+Czerwieniuśka wisienka. 
+Będziesz kochał i całował, 
+Wtedy będę twoja. 
+
+Kukułeczka sprytna była, 
+Stukała, pukała, 
+Obudziła me serduszko, 
+Oknem wyleciała. 
+
+Wisieneczko czerwona, 
+Czerwieniuśka wisienka. 
+Będziesz kochał i całował, 
+Wtedy będę twoja. 
+Wisieneczko czerwona, 
+Czerwieniuśka wisienka. 
+Będziesz kochał i całował, 
+Wtedy będę twoja. 
+
+Nie budź moja kukułeczko, 
+Jo rada, jo rada, 
+Że w łóżeczku chłopak miły 
+Był przy mnie do rana. 
+
+Wisieneczko czerwona, 
+Czerwieniuśka wisienka. 
+Będziesz kochał i całował, 
+Wtedy będę twoja. 
+Wisieneczko czerwona, 
+Czerwieniuśka wisienka. 
+Będziesz kochał i całował, 
+Wtedy będę twoja. 
+`
+        },
+
+        {
+        title: "045 Chodziłem do Ciebie ",
+        lyrics: 
+`
+Chodziłem do ciebie, 
+Chodziłem do ciebie, 
+Zawsze i ochoczo. 
+Kiedy księżyc świecił, 
+Kiedy księżyc świecił 
+I gwiazdy migoczą. 
+Tyś mnie wyzierała, 
+Okienkiem wpuszczała, 
+Żeby twoja mama, 
+Żeby twoja mama 
+Nas nie uwidziała. 
+Tyś mnie wyzierała, 
+Okienkiem wpuszczała, 
+Żeby twoja mama, 
+Żeby twoja mama 
+Nas nie uwidziała. 
+
+Kiem u ciebie siedzioł, 
+Kiem u ciebie siedzioł, 
+Nocka krótko była. 
+Tak szybko minęła, 
+Tak szybko minęła 
+Jako jedna chwila. 
+Kiem łod ciebie wrocoł 
+Słoneczko wstawało, 
+A mi się do domu, 
+A mi się do domu 
+Jesce iść nie chciało. 
+Kiem łod ciebie wrocoł 
+Słoneczko wstawało, 
+A mi się do domu, 
+A mi się do domu 
+Jesce iść nie chciało. 
+
+Ty dziewczyno moja, 
+Ty dziewczyno moja 
+Nie bójże się mamy, 
+Wydej ty się za mnie, 
+Wydej ty się za mnie 
+Jo jest ci łoddany. 
+Będziemy se razem 
+W każdą nockę bywać, 
+I się nie będziemy 
+I się nie będziemy 
+Mamy już łobawić. 
+Będziemy se razem 
+W każdą nockę bywać, 
+I się nie będziemy 
+I się nie będziemy 
+Mamy już łobawić. 
+.`
+        },
+
+
+        {
+        title: "046 Marysiu buzi daj",
+        lyrics: 
+`
+Trzy panienki z kawiarenki 
+Luli luli luli laj, 
+Jadły ciastka i cukierki, 
+Luli luli luli laj. 
+Tylko jedna jeść nie chciała 
+Luli luli luli laj, 
+Bo jej szczęka wyleciała 
+Luli luli luli laj. 
+
+Marysiu buzi daj, mamy się nie pytaj, 
+Bo mama tak robiła, 
+Gdy sama młodą była. 
+Marysiu buzi daj, mamy się nie pytaj, 
+Bo mama tak robiła, 
+Za młodych lat. 
+
+Bije mama, bije mama, bije mnie 
+Że ja chłopców, że ja chłopców całuję. 
+Nie wie mama, nie wie mama 
+Jak to jest, 
+Wszystkie panny mają chłopców, 
+A ja nie. 
+
+Marysiu buzi daj, mamy się nie pytaj, 
+Bo mama tak robiła, 
+Gdy sama młodą była. 
+Marysiu buzi daj, mamy się nie pytaj, 
+Bo mama tak robiła, 
+Za młodych lat. 
+
+Szły panienki z kawiarenki 
+Luli luli luli laj, 
+I podniosły swe sukienki, 
+Luli luli luli laj. 
+Tylko jedna podnieść nie chciała 
+Luli luli luli laj, 
+Bo se majtek nie ubrała, 
+Luli luli luli laj. 
+
+Marysiu buzi daj, mamy się nie pytaj, 
+Bo mama tak robiła, 
+Gdy sama młodą była. 
+Marysiu buzi daj, mamy się nie pytaj, 
+Bo mama tak robiła, 
+Za młodych lat. 
+
+Bije mama, bije mama, bije mnie 
+Że ja chłopców, że ja chłopców całuję. 
+Nie wie mama, nie wie mama 
+Jak to jest, 
+Wszystkie panny mają chłopców, 
+A ja nie. 
+
+Marysiu buzi daj, mamy się nie pytaj, 
+Bo mama tak robiła, 
+Gdy sama młodą była. 
+Marysiu buzi daj, mamy się nie pytaj, 
+Bo mama tak robiła, 
+Za młodych lat. 
+
+Marysiu buzi daj, mamy się nie pytaj, 
+Bo mama tak robiła, 
+Gdy sama młodą była. 
+Marysiu buzi daj, mamy się nie pytaj, 
+Bo mama tak robiła, 
+Za młodych lat. 
+`
+        },
+
+        {
+        title: "047 Zabrałaś serce moje",
+        lyrics: 
+`
+Na morzu burza hula 
+I wieje, wieje wiatr, 
+Tęsknota mnie otula 
+I ciebie jest mi brak. 
+
+Zabrałeś serce moje, 
+Zabrałeś moje sny, 
+A mnie pozostawiłeś 
+Te łzy gorące łzy. 
+Zabrałeś serce moje, 
+Zabrałeś moje sny, 
+A mnie pozostawiłeś 
+Te łzy gorące łzy. 
+
+A mnie jest szkoda lata 
+I szkoda tamtych dni, 
+I tego, co minęło 
+I ciebie szkoda mi. 
+
+Zabrałeś serce moje, 
+Zabrałeś moje sny, 
+A mnie pozostawiłeś 
+Te łzy gorące łzy. 
+Zabrałeś serce moje, 
+Zabrałeś moje sny, 
+A mnie pozostawiłeś 
+Te łzy gorące łzy. 
+
+Tak bardzo chcę być z tobą, 
+Całować usta twe. 
+Ty przecież mnie kochałeś, 
+A teraz nie chcesz mnie. 
+
+Zabrałeś serce moje, 
+Zabrałeś moje sny, 
+A mnie pozostawiłeś 
+Te łzy gorące łzy. 
+Oddaj mi serce moje, 
+Oddaj mi moje sny 
+A tylko weź ze sobą 
+Te łzy gorące łzy. 
+
+Zabrałeś serce moje, 
+Zabrałeś moje sny, 
+A mnie pozostawiłeś 
+Te łzy gorące łzy. 
+Oddaj mi serce moje, 
+Oddaj mi moje sny 
+A tylko weź ze sobą 
+Te łzy gorące łzy. 
+.`
+        },
+
+
+        {
+        title: "048 Hulaj dusza",
+        lyrics: 
+`
+Wyszedł sobie raz leśniczy z rana na zające 
+I napotkał dwie dziewczynki na łące stojące. 
+
+Hulaj dusza, niech się rusza, hej hej u ha ha, 
+Hulaj dusza, niech się rusza, dziewczyna moja. 
+Hulaj dusza, niech się rusza, hej hej u ha ha, 
+Hulaj dusza, niech się rusza, dziewczyna moja. 
+
+Jedna była Julianna, a ta druga Anna, 
+A tej trzeciej tam nie było, to jest jego panna. 
+
+Hulaj dusza, niech się rusza, hej hej u ha ha, 
+Hulaj dusza, niech się rusza, dziewczyna moja. 
+Hulaj dusza, niech się rusza, hej hej u ha ha, 
+Hulaj dusza, niech się rusza, dziewczyna moja. 
+
+Cztery świeczki zaświeciły, a ta piąta zgasła, 
+Pan leśniczy tak całował, aż kanapa trzasła. 
+
+Hulaj dusza, niech się rusza, hej hej u ha ha, 
+Hulaj dusza, niech się rusza, dziewczyna moja. 
+Hulaj dusza, niech się rusza, hej hej u ha ha, 
+Hulaj dusza, niech się rusza, dziewczyna moja. 
+
+A nad ranem na łóżeczku podał jej zwierciadło, 
+Niech się trochę poogląda, jak jej licko spadło. 
+
+Hulaj dusza, niech się rusza, hej hej u ha ha, 
+Hulaj dusza, niech się rusza, dziewczyna moja. 
+Hulaj dusza, niech się rusza, hej hej u ha ha, 
+Hulaj dusza, niech się rusza, dziewczyna moja. 
+
+Choćbyś się tak oglądała z rana i z wieczora, 
+Już nie będziesz taka piękna, jak żeś była wczoraj. 
+
+Hulaj dusza, niech się rusza, hej hej u ha ha, 
+Hulaj dusza, niech się rusza, dziewczyna moja. 
+Hulaj dusza, niech się rusza, hej hej u ha ha, 
+Hulaj dusza, niech się rusza, dziewczyna moja. 
+`
+        },
+
+        {
+        title: "049 Upływa szybko życie",
+        lyrics: 
+`
+Upływa szybko życie, 
+Jak potok płynie czas, 
+Za rok, za dzień, za chwilę, 
+Razem nie będzie nas. 
+Za rok, za dzień, za chwilę, 
+Razem nie będzie nas. 
+
+I nasze młode lata 
+Upłyną szybko w dal, 
+A w sercu pozostanie 
+Tęsknota, smutek, żal, 
+A w sercu pozostanie 
+Tęsknota, smutek, żal. 
+
+Więc póki młode lata, 
+Póki wiosenne dni 
+Niechże przynajmniej teraz 
+Nie płyną gorzkie łzy. 
+Niechże przynajmniej teraz 
+Nie płyną gorzkie łzy. 
+
+Choć pamięć po nas zginie, 
+Już za niedługi czas, 
+Niech piosnka w dal popłynie 
+Póki jesteśmy wraz. 
+Niech piosnka w dal popłynie 
+Póki jesteśmy wraz. 
+
+A jeśli lasów koło, 
+Złączy zerwaną nić, 
+Będziemy znów pospołu 
+Śpiewać, marzyć, śnić. 
+Będziemy znów pospołu 
+Śpiewać, marzyć, śnić. 
+
+Więc kiedy dziś stajemy 
+Już u rozstaju dróg, 
+Idącym w świat z otuchą, 
+Niech błogosławi Bóg. 
+Idącym w świat z otuchą, 
+Niech błogosławi Bóg. 
+.`
+        },
+
+
+        {
+        title: "050 Szła dzieweczka do laseczka",
+        lyrics: 
+`
+Szła dzieweczka do laseczka 
+Do zielonego, do zielonego, 
+Do zielonego, 
+Napotkała myśliweczka 
+Bardzo szwarnego, 
+Bardzo szwarnego, 
+Bardzo szwarnego 
+
+Gdzie jest ta ulica, 
+Gdzie jest ten dom, 
+Gdzie jest ta dziewczyna, 
+Co kocham ją. 
+Znalazłem ulicę 
+Znalazłem dom 
+Znalazłem dziewczynę 
+Co kocham ją. 
+
+Gdzie jest ta ulica, 
+Gdzie jest ten dom, 
+Gdzie jest ta dziewczyna, 
+Co kocham ją. 
+Znalazłem ulicę 
+Znalazłem dom 
+Znalazłem dziewczynę 
+Co kocham ją. 
+
+Myśliweczku, kochaneczku, 
+Bardzom ci rada, 
+Bardzom ci rada, 
+Bardzom ci rada, 
+Dałabym ci chleba z masłem, 
+Alem go zjadła, 
+Alem go zjadła, 
+Alem go zjadła, 
+
+Gdzie jest ta ulica, 
+Gdzie jest ten dom, 
+Gdzie jest ta dziewczyna, 
+Co kocham ją. 
+Znalazłem ulicę 
+Znalazłem dom 
+Znalazłem dziewczynę 
+Co kocham ją. 
+
+Gdzie jest ta ulica, 
+Gdzie jest ten dom, 
+Gdzie jest ta dziewczyna, 
+Co kocham ją. 
+Znalazłem ulicę 
+Znalazłem dom 
+Znalazłem dziewczynę 
+Co kocham ją. 
+
+Jak żeś zjadła, 
+To żeś zjadła, 
+To mi się nie chwal, 
+To mi się nie chwal, 
+To mi się nie chwal, 
+Bo jak bym cię 
+W lesie spotkał, 
+To bym cię zabrał, 
+To bym cię zabrał, 
+To bym cię zabrał. 
+
+Gdzie jest ta ulica, 
+Gdzie jest ten dom, 
+Gdzie jest ta dziewczyna, 
+Co kocham ją. 
+Znalazłem ulicę 
+Znalazłem dom 
+Znalazłem dziewczynę 
+Co kocham ją. 
+
+Gdzie jest ta ulica, 
+Gdzie jest ten dom, 
+Gdzie jest ta dziewczyna, 
+Co kocham ją. 
+Znalazłem ulicę 
+Znalazłem dom 
+Znalazłem dziewczynę 
+Co kocham ją. 
+
+Po cóż płaczesz, 
+Lamentujesz 
+Moja dziewczyno, 
+Moja dziewczyno, 
+Moja dziewczyno. 
+Wypłakałaś swoje oczka, 
+Nie miałaś o co, 
+Nie miałaś o co, 
+Nie miałaś o co. 
+
+Gdzie jest ta ulica, 
+Gdzie jest ten dom, 
+Gdzie jest ta dziewczyna, 
+Co kocham ją. 
+Znalazłem ulicę 
+Znalazłem dom 
+Znalazłem dziewczynę 
+Co kocham ją. 
+
+Gdzie jest ta ulica, 
+Gdzie jest ten dom, 
+Gdzie jest ta dziewczyna, 
+Co kocham ją. 
+Znalazłem ulicę 
+Znalazłem dom 
+Znalazłem dziewczynę 
+Co kocham ją. 
+`
+        },
+
+        {
+        title: "051 Siadła pszczółka, na jabłon",
+        lyrics: 
+`
+Siadła pszczółka, na jabłoni 
+I zapyliła kwiat, 
+Czemu żeś mi moja miła 
+Zawiązała ten świat? 
+Czemu żeś mi moja miła 
+Zawiązała ten świat? 
+
+Jam ci świata nie wiązała, 
+Zawiązał ci go ksiądz, 
+Jam cię tylko pokochała, 
+Tyś mnie nie musiał wziąć. 
+Jam cię tylko pokochała, 
+Tyś mnie nie musiał wziąć. 
+
+Jam się pięknie ubierała, 
+Pięknie nosiła się, 
+A tyś myślał, żem ja ładna 
+I to uwiodło cię. 
+A tyś myślał, żem ja ładna 
+I to uwiodło cię. 
+
+Murarczyku zamuruj mi, 
+Moje czarne oczy, 
+Żebym innych nie szukała 
+We dnie ani w nocy. 
+Żebym innych nie szukała 
+We dnie ani w nocy. 
+
+Turbuje się moja mama, 
+Turbuje, turbuje, 
+Że dla córki nie ma wiana, 
+Czym ja wywianuję. 
+Że dla córki nie ma wiana, 
+Czym ja wywianuję. 
+
+Niedaleko, jest tu cmentarz, 
+Na cmentarzu brama, 
+Tam mnie możesz wywianować, 
+Mamusiu kochana. 
+Tam mnie możesz wywianować, 
+Mamusiu kochana. 
+
+Dasz mi tylko cztery deski, 
+Dwa wianki wieńcowe, 
+Nie turbuj się moja matuś, 
+Już wiano gotowe. 
+Nie turbuj się moja matuś, 
+Już wiano gotowe. 
+.`
+        },
+
+
+        {
+        title: "052 Pije Kuba do Jakuba",
+        lyrics: 
+`
+Pije Kuba do Jakuba, 
+Jakub do Michała. 
+Pije ja, pijesz ty, 
+Kompania cała. 
+
+A kto nie wypije 
+Tego we dwa kije, 
+Łupu cupu, łupu cupu, 
+Póki nie wypije. 
+
+W dawnym stanie choć w żupanie, 
+Szlachcic złoto dźwigał. 
+Dzisiaj wpięto kuso wcięto, 
+A w kieszeni figa. 
+
+Kto za modą żyje 
+Tego we dwa kije, 
+Łupu cupu, łupu cupu, 
+Niech modnie nie żyje. 
+
+Koroneczki perełeczki 
+Miała pani sama. 
+Dziś szynkarka i kucharka 
+Stroi się jak dama. 
+
+Kto nad stan swój żyje 
+Tego we dwa kije, 
+Łupu cupu, łupu cupu, 
+Niech nad stan nie żyje. 
+Indyk z sosem, zraz z bigosem, 
+Dawniej jadły pany. 
+Dzisiaj żaby i ślimaki, 
+Jedzą jak bociany. 
+
+Kto żabami żyje 
+Tego we dwa kije, 
+Łupu cupu, łupu cupu, 
+Niech gadem nie żyje. 
+
+Pili nasi pradziadowie, 
+Każdy wypił czarę. 
+Jednak głowy, nie tracili, 
+Bo pijali w miarę, 
+
+Kto nad miarę pije 
+Tego we dwa kije, 
+Łupu cupu, łupu cupu, 
+Niech po polsku żyje. 
+
+Pili nasi pradziadowie, 
+Nie byli pijacy. 
+Byli mężni pracowici 
+Bądźmy my też tacy. 
+
+Kto nad miarę pije 
+Tego we dwa kije, 
+Łupu cupu, łupu cupu, 
+Niech po polsku żyje. 
+`
+        },
+
+        {
+        title: "053 Panno Walerciu",
+        lyrics: 
+`
+Panno Walerciu kupię Ci, 
+Panno Walerciu kupię Ci 
+Kupię Ci Fiata na stare lata, 
+Panno Walerciu kupię Ci. 
+
+O bella bella bella mari 
+Bella mari, bella mari, 
+O bella bella bella mari 
+Bella mari, i już. 
+
+Panno Walerciu wsadzę Ci, 
+Panno Walerciu wsadzę Ci 
+Wsadzę Ci piórko do kapelusza, 
+Panno Walerciu wsadzę Ci, 
+
+O bella bella bella mari 
+Bella mari, bella mari, 
+O bella bella bella mari 
+Bella mari, i już. 
+Panno Walerciu czarną masz, 
+Panno Walerciu czarną masz, 
+Wstążeczkę z pluszu przy kapeluszu, 
+Panno Walerciu czarną masz. 
+
+O bella bella bella mari 
+Bella mari, bella mari, 
+O bella bella bella mari 
+Bella mari, i już. 
+
+Panno Walerciu kapie Ci, 
+Panno Walerciu kapie Ci, 
+Kapie Ci z piórka na kapelusik, 
+Panno Walerciu kapie Ci. 
+
+O bella bella bella mari 
+Bella mari, bella mari, 
+O bella bella bella mari 
+Bella mari, i już. 
+
+Panno Walerciu ciotkę masz, 
+Panno Walerciu ciotkę masz, 
+Ciotkę masz w Stanach i na Bielanach, 
+Panno Walerciu ciotkę masz. 
+
+O bella bella bella mari 
+Bella mari, bella mari, 
+O bella bella bella mari 
+Bella mari, i już. 
+
+Panno Walerciu dajesz mi, 
+Panno Walerciu dajesz mi, 
+Całować ręce, ale nic więcej, 
+Panno Walerciu dajesz mi. 
+
+O bella bella bella mari 
+Bella mari, bella mari, 
+O bella bella bella mari 
+Bella mari, i już. 
+.`
+        },
+
+
+
+        {
+        title: "054 O Maryjanno",
+        lyrics: 
+`
+Wczoraj obiecałaś mi na pewno, 
+Że zostaniesz mą królewną, 
+Królewną z mego snu. 
+Wczoraj obiecałaś mi być wierną 
+I w miłości swej niezmienną, 
+Po długi życia kres. 
+
+O Maryjanno gdybyś była zakochaną 
+Nie spałabyś w tę noc w tę jedną noc. 
+O Maryjanno gdybyś była zakochaną 
+Nie spałabyś w tę noc w tę jedną noc. 
+
+Dzisiaj gdym do ciebie przyszedł z rana 
+By cię zbudzić ukochana 
+Z twego rannego snu. 
+Dzisiaj nie zastałem ciebie w domu 
+Boś uciekła po kryjomu 
+Z innym na rendez vous. 
+
+O Maryjanno gdybyś była zakochaną 
+Nie spałabyś w tę noc w tę jedną noc. 
+O Maryjanno gdybyś była zakochaną 
+Nie spałabyś w tę noc w tę jedną noc. 
+
+Teraz gdy już wszystko diabli wzięli 
+Mnie do wojska zaciągnęli, 
+Karabin dali mi. 
+Dzisiaj mam już inną ukochaną 
+Karabinem nazywaną, 
+Którą przytulam wciąż. 
+
+O Maryjanno gdybyś była zakochaną 
+Nie spałabyś w tę noc w tę jedną noc. 
+O Maryjanno gdybyś była zakochaną 
+Nie spałabyś w tę noc w tę jedną noc. 
+`
+        },
+
+        {
+        title: "055 Kwiatek czerwony",
+        lyrics: 
+`
+Kocham kwiaty i ciebie, 
+Słońce i letni wiatr. 
+Nocą gwiazdy na niebie, 
+I mały czerwony kwiat. 
+
+W tym małym kwiatku czerwonym, 
+Szczęście zamyka się moje. 
+Cały mój świat wymarzony, 
+I wszystkie uśmiechy twoje. 
+W tym małym kwiatku czerwonym, 
+Szczęście zamyka się moje. 
+Cały mój świat wymarzony, 
+I wszystkie uśmiechy twoje. 
+
+Gra gitara piosenkę, 
+Płynie melodia w świat. 
+Podaj mi swoją rękę, 
+A w niej czerwony kwiat. 
+
+W tym małym kwiatku czerwonym, 
+Szczęście zamyka się moje. 
+Cały mój świat wymarzony, 
+I wszystkie uśmiechy twoje. 
+W tym małym kwiatku czerwonym, 
+Szczęście zamyka się moje. 
+Cały mój świat wymarzony, 
+I wszystkie uśmiechy twoje. 
+
+Mały kwiatku czerwony, 
+Dziś mi smutno i źle. 
+Świat jest szary, zamglony, 
+Ty do mnie uśmiechnij się. 
+
+W tym małym kwiatku czerwonym, 
+Szczęście zamyka się moje. 
+Cały mój świat wymarzony, 
+I wszystkie uśmiechy twoje. 
+W tym małym kwiatku czerwonym, 
+Szczęście zamyka się moje. 
+Cały mój świat wymarzony, 
+I wszystkie uśmiechy twoje. 
+
+Dziś jeszcze na ciebie patrzę, 
+Jutro zabierze cię wiatr. 
+Lecz w moim sercu na zawsze, 
+Zostanie czerwony kwiat. 
+
+W tym małym kwiatku czerwonym, 
+Szczęście zamyka się moje. 
+Cały mój świat wymarzony, 
+I wszystkie uśmiechy twoje. 
+W tym małym kwiatku czerwonym, 
+Szczęście zamyka się moje. 
+Cały mój świat wymarzony, 
+I wszystkie uśmiechy twoje. 
+.`
+        },
+
+
+        {
+        title: "056 Krakowianka",
+        lyrics: 
+`
+Jestem sobie krakowianka, 
+Faj duli, faj duli, faj, 
+Mam fartuszek po kolanka, 
+Faj duli, faj duli, faj. 
+Mam fartuszek po kolanka, 
+Faj duli, faj duli, faj. 
+
+A spódniczkę jeszcze wyżej, 
+Faj duli, faj duli, faj, 
+Żeby chłopcom było bliżej, 
+Faj duli, faj duli, faj. 
+Żeby chłopcom było bliżej, 
+Faj duli, faj duli, faj. 
+
+Kiedy idę do kościoła, 
+Faj duli, faj duli, faj, 
+Pełno chłopców za mną woła, 
+Faj duli, faj duli, faj. 
+Pełno chłopców za mną woła, 
+Faj duli, faj duli, faj. 
+
+Na jednego mrugnę oczkiem, 
+Faj duli, faj duli, faj, 
+A drugiego trącę boczkiem 
+Faj duli, faj duli, faj. 
+A drugiego trącę boczkiem 
+Faj duli, faj duli, faj. 
+
+Z trzecim pójdę w krakowiaka, 
+Faj duli, faj duli, faj, 
+A czwartemu dam buziaka, 
+Faj duli, faj duli, faj. 
+A czwartemu dam buziaka, 
+Faj duli, faj duli, faj. 
+
+Z piątym pójdę do kawiarni, 
+Faj duli, faj duli, faj, 
+Z szóstym pójdę do sypialni 
+Faj duli, faj duli, faj. 
+Z szóstym pójdę do sypialni 
+Faj duli, faj duli, faj. 
+
+Z siódmym pójdę rwać jabłuszka, 
+Faj duli, faj duli, faj, 
+Z ósmym pójdę spać do łóżka, 
+Faj duli, faj duli, faj. 
+Z ósmym pójdę spać do łóżka, 
+Faj duli, faj duli, faj. 
+
+Ludzie mówią, że ja mała, 
+Faj duli, faj duli, faj. 
+A ja chłopcom bym dawała 
+Faj duli, faj duli, faj. 
+A ja chłopcom bym dawała 
+Faj duli, faj duli, faj. 
+`
+        },
+
+        {
+        title: "057 Hej sokoły!",
+        lyrics: 
+`
+Hej tam gdzieś z nad czarnej wody, 
+Siada na koń kozak młody. 
+Czule żegna się z dziewczyną, 
+Jeszcze czulej z Ukrainą. 
+
+Hej! Hej! Hej sokoły! 
+Omijajcie góry, lasy doły 
+Dzwoń, dzwoń, dzwoń dzwoneczku 
+Mój stepowy skowroneczku. 
+Hej! Hej! Hej sokoły! 
+Omijajcie góry, lasy, doły 
+Dzwoń, dzwoń, dzwoń dzwoneczku 
+Mój stepowy dzwoń, dzwoń, dzwoń! 
+
+Pięknych dziewcząt jest niemało 
+Lecz najwięcej w Ukrainie. 
+Tam me serce pozostało 
+Przy kochanej mej dziewczynie. 
+
+Hej! Hej! Hej sokoły! 
+Omijajcie góry, lasy doły 
+Dzwoń, dzwoń, dzwoń dzwoneczku 
+Mój stepowy skowroneczku. 
+Hej! Hej! Hej sokoły! 
+Omijajcie góry, lasy, doły 
+Dzwoń, dzwoń, dzwoń dzwoneczku 
+Mój stepowy dzwoń, dzwoń, dzwoń! 
+
+Ona jedna tam została, 
+Jaskółeczka moja mała, 
+A ja tutaj w obcej stronie. 
+Dniem i nocą tęsknię do niej. 
+
+Hej! Hej! Hej sokoły! 
+Omijajcie góry, lasy doły 
+Dzwoń, dzwoń, dzwoń dzwoneczku 
+Mój stepowy skowroneczku. 
+Hej! Hej! Hej sokoły! 
+Omijajcie góry, lasy, doły 
+Dzwoń, dzwoń, dzwoń dzwoneczku 
+Mój stepowy dzwoń, dzwoń, dzwoń! 
+Żal, żal, za dziewczyną, 
+Za zieloną Ukrainą. 
+Żal, żal, serce płacze, 
+Już jej więcej nie zobaczę. 
+
+Hej! Hej! Hej sokoły! 
+Omijajcie góry, lasy doły 
+Dzwoń, dzwoń, dzwoń dzwoneczku 
+Mój stepowy skowroneczku. 
+Hej! Hej! Hej sokoły! 
+Omijajcie góry, lasy, doły 
+Dzwoń, dzwoń, dzwoń dzwoneczku 
+Mój stepowy dzwoń, dzwoń, dzwoń! 
+
+Wina, wina, wina dajcie, 
+A jak umrę pochowajcie. 
+Na zielonej Ukrainie 
+Przy kochanej mej dziewczynie. 
+
+Hej! Hej! Hej sokoły! 
+Omijajcie góry, lasy doły 
+Dzwoń, dzwoń, dzwoń dzwoneczku 
+Mój stepowy skowroneczku. 
+Hej! Hej! Hej sokoły! 
+Omijajcie góry, lasy, doły 
+Dzwoń, dzwoń, dzwoń dzwoneczku 
+Mój stepowy dzwoń, dzwoń, dzwoń! 
+.`
+        },
+
+
+
+        {
+        title: "058 Cyganeczka Zosia",
+        lyrics: 
+`
+Znałem Cyganeczkę Zosię, 
+Kazali mi ją poślubić, 
+Lecz me serce nie pozwala 
+Mojej Cyganeczki lubić. 
+Lecz me serce nie pozwala 
+Mojej Cyganeczki lubić. 
+
+Na podwórzu, na podwórzu, 
+Cztery kare konie stoją, 
+Lecz ty, śliczna Cyganeczko, 
+Nigdy już nie będziesz moją. 
+Lecz ty, śliczna Cyganeczko, 
+Nigdy już nie będziesz moją.
+ 
+A jak mi się znudzi wreszcie, 
+Kupię sobie konia w mieście, 
+Kupię konia i aksamit 
+I pojadę z Cyganami. 
+Kupię konia i aksamit 
+I pojadę z Cyganami. 
+
+Jadę w Polskę z taborami, 
+Koniom grzywy wiatr rozwiewa, 
+A ja jadę z Cyganami 
+I o Cyganeczce śpiewam. 
+A ja jadę z Cyganami 
+I o Cyganeczce śpiewam. 
+`
+        },
+
+        {
+        title: "059 Ty mnie oszukałaś",
+        lyrics: 
+`
+Powiedziałaś w poniedziałek, 
+Że pójdziemy kupić wianek, 
+Ja przyszedłem, ciebie nie ma, 
+Oszukałaś mnie. 
+A we wtorek ma jedyna 
+Obiecałaś lampkę wina, 
+Ja przyszedłem, ciebie nie ma, 
+Oszukałaś mnie. 
+
+Ty mnie oszukałaś, 
+Serce mi zabrałaś, 
+Mnie młodego chłopca 
+Ciągle czarowałaś. 
+Ty mnie oszukałaś, 
+Serce mi zabrałaś, 
+Mnie młodego chłopca 
+Ciągle czarowałaś. 
+
+W środę miałaś dać naukę 
+Jak z miłości zrobić sztukę, 
+Ja przyszedłem, ciebie nie ma, 
+Oszukałaś mnie. 
+A w czwartkowe popołudnie 
+Miało być tak pięknie cudnie, 
+Ja przyszedłem, ciebie nie ma, 
+Oszukałaś mnie. 
+
+Ty mnie oszukałaś, 
+Serce mi zabrałaś, 
+Mnie młodego chłopca 
+Ciągle czarowałaś. 
+Ty mnie oszukałaś, 
+Serce mi zabrałaś, 
+Mnie młodego chłopca 
+Ciągle czarowałaś. 
+
+Obiecałaś fajny piątek 
+I grę wstępną na początek, 
+Ja przyszedłem, ciebie nie ma, 
+Oszukałaś mnie. 
+A w sobotę na śniadanie 
+Obiecałaś mi kochanie, 
+Ja przyszedłem, ciebie nie ma, 
+Oszukałaś mnie. 
+
+Ty mnie oszukałaś, 
+Serce mi zabrałaś, 
+Mnie młodego chłopca 
+Ciągle czarowałaś. 
+Ty mnie oszukałaś, 
+Serce mi zabrałaś, 
+Mnie młodego chłopca 
+Ciągle czarowałaś. 
+
+A w niedzielę po kościele 
+Miało huczne być wesele, 
+Ja przyszedłem, ciebie nie ma, 
+Oszukałaś mnie. 
+
+Ty mnie oszukałaś, 
+Serce mi zabrałaś, 
+Mnie młodego chłopca 
+Ciągle czarowałaś. 
+Ty mnie oszukałaś, 
+Serce mi zabrałaś, 
+Mnie młodego chłopca 
+Ciągle czarowałaś. 
+
+Cały tydzień tak czadowy, 
+A ja dalej doję krowy. 
+Ja przyszedłem, ciebie nie ma, 
+Oszukałaś mnie. 
+
+Miałem być kochany, 
+Tyś zaczęła taką grę, 
+A zostałem znowu sam, 
+Oszukałaś mnie. 
+
+Laj laj la la la 
+Laj laj la la la 
+Laj laj la la la 
+Laj laj laj 
+Laj laj la la la 
+Laj laj la la la 
+Laj laj la la la 
+Laj laj laj 
+.`
+        },
+
+
+        {
+        title: "060 Idzie dysc",
+        lyrics: 
+`
+Idzie dysc, idzie dysc, 
+Idzie sikawica. 
+Idzie dysc, idzie dysc, 
+Idzie sikawica. 
+Uleje usiece, uleje usiece, 
+Uleje usiece Janickowe lica. 
+Uleje usiece, uleje usiece, 
+Uleje usiece Janickowe lica. 
+
+Nie lyj dyscu, nie lyj, 
+Bo cie tu nie trzeba. 
+Nie lyj dyscu, nie lyj, 
+Bo cie tu nie trzeba. 
+Łobejdź lasy góry, łobejdź lasy, góry, 
+Łobejdź lasy góry, zawróć się do nieba. 
+Łobejdź lasy góry, łobejdź lasy, góry, 
+Łobejdź lasy góry, zawróć się do nieba. 
+
+Idzie dysc, idzie dysc, 
+I we dnie i w nocy. 
+Idzie dysc, idzie dysc, 
+I we dnie i w nocy. 
+Uleje usiece, uleje usiece, 
+Uleje usiece Janickowe ocy. 
+Uleje usiece, uleje usiece, 
+Uleje usiece Janickowe ocy. 
+
+Nie lyj dyscu, nie lyj, 
+Bom się nie spodziała. 
+Nie lyj dyscu, nie lyj, 
+Bom się nie spodziała. 
+Bom se zapasecki, bom se zapasecki, 
+Bom se zapasecki z chałupy nie wzięła. 
+Bom se zapasecki, bom se zapasecki, 
+Bom se zapasecki z chałupy nie wzięła. 
+`
+        },
+
+        {
+        title: "061 Jak się bawią ludzie",
+        lyrics: 
+`
+Jak się bawią ludzie, 
+Wtedy kiedy pada deszcz? 
+Jak się bawią ludzie. 
+Gdy kochają się? 
+
+Siedem rocków rosła 
+Na wiersycku sosna. 
+Moja kochanecka 
+Za innego posła. 
+
+Jak się bawią ludzie, 
+Wtedy kiedy pada deszcz? 
+Jak się bawią ludzie. 
+Gdy kochają się? 
+
+Nieroz jo se nieroz 
+Bez potocek przeloz. 
+Nie roz, ani nie dwa 
+Mnie dziewcynka zwiedła. 
+
+Jak się bawią ludzie, 
+Wtedy kiedy pada deszcz? 
+Jak się bawią ludzie. 
+Gdy kochają się? 
+
+Krzyżu na Giewoncie 
+Z daleka Cie widać. 
+Muse jesce dalej 
+Ku dziewcynie śmigać. 
+
+Jak się bawią ludzie, 
+Wtedy kiedy pada deszcz? 
+Jak się bawią ludzie. 
+Gdy kochają się? 
+
+Jak się bawią ludzie, 
+Wtedy kiedy pada deszcz? 
+Jak się bawią ludzie. 
+Gdy kochają się? 
+
+Nie bój sie mnie, nie bój 
+Bo jo chłop jest nie zbój. 
+Nie zbój, nie zbójnicek 
+Ino pzewodnicek. 
+.`
+        },
+
+
+        {
+        title: "062 Oczy, oczy czarne",
+        lyrics: 
+`
+Cicho, cicho szepcze wiatr, 
+Żem dziewczynie serce skradł. 
+Czarnej, malowanej, 
+Zrobię wszystko dla niej. 
+Oddam tobie, miła, cały świat. 
+
+Czarne oczy, czarne oczy, 
+Kasztanowe włosy. 
+Zakochałem się w dziewczynie 
+Co ma piękne oczy. 
+
+Kochać, kochać cię kochana 
+I od nocy, aż do rana 
+Twoje usta tak całować chcę, 
+Kochać, kochać cię kochana 
+I od nocy, aż do rana, 
+W twoje czarne oczy patrzeć chcę. 
+Szepcze morze, szepcze las, 
+Że mi serce swoje dasz. 
+Kusisz mnie swym wzrokiem, 
+Mrugasz czarnym okiem. 
+Tak pokochać można tylko raz. 
+
+Czarne oczy, czarne oczy, 
+Kasztanowe włosy. 
+Zakochałem się w dziewczynie 
+Co ma piękne oczy. 
+
+Kochać, kochać cię kochana 
+I od nocy, aż do rana 
+Twoje usta tak całować chcę, 
+Kochać, kochać cię kochana 
+I od nocy, aż do rana, 
+W twoje czarne oczy patrzeć chcę. 
+
+Czarne oczy, czarne oczy, 
+Kasztanowe włosy. 
+Zakochałem się w dziewczynie 
+Co ma piękne oczy. 
+
+Kochać, kochać cię kochana 
+I od nocy, aż do rana 
+Twoje usta tak całować chcę, 
+Kochać, kochać cię kochana 
+I od nocy, aż do rana, 
+W twoje czarne oczy patrzeć chcę. 
+`
+        },
+
+        {
+        title: "063 Jak się masz kochanie",
+        lyrics: 
+`
+Piszę list 
+Na niebie północ, 
+Miasto śpi 
+Już bardzo późno 
+Cicho tu 
+I słyszę tylko 
+Bicie swego serca 
+
+Piszę list 
+A to niełatwe, 
+Ale ty 
+Ty umiesz zawsze 
+Z paru słów 
+Wyczytać więcej, 
+To, co tylko zechcesz. 
+
+Jak się masz, 
+Kochanie jak się masz? 
+Powiedz mi, 
+Kiedy znowu cię zobaczę? 
+Jak się masz, 
+Kochanie jak się masz? 
+Powiedz mi, 
+Co zostało z naszych marzeń? 
+Jak się masz, 
+Kochanie, jak się masz? 
+Życzę ci 
+Abyśmy byli razem już. 
+
+Piszę list 
+Na niebie jasno, 
+Miasto śpi, 
+Już gwiazdy gasną. 
+Cicho tu 
+I słyszę tylko 
+Bicie swego serca. 
+
+Blady świt 
+Jak twoje ręce, 
+Uwierz mi 
+Napiszę więcej 
+Kiedy znów 
+Do ciebie wrócą 
+Wszystkie moje myśli. 
+
+Jak się masz, 
+Kochanie jak się masz? 
+Powiedz mi, 
+Kiedy znowu cię zobaczę? 
+Jak się masz, 
+Kochanie jak się masz? 
+Powiedz mi, 
+Co zostało z naszych marzeń? 
+Jak się masz, 
+Kochanie, jak się masz? 
+Życzę ci 
+Abyśmy byli razem już. 
+
+Jak się masz, 
+Kochanie jak się masz? 
+Powiedz mi, 
+Kiedy znowu cię zobaczę? 
+Jak się masz, 
+Kochanie jak się masz? 
+Powiedz mi, 
+Co zostało z naszych marzeń? 
+Jak się masz, 
+Kochanie, jak się masz? 
+Życzę ci 
+Abyśmy byli razem już. 
+
+Abyśmy byli razem już. 
+
+Abyśmy byli razem już. 
+.`
+        },
+
+
+        {
+        title: "064 Jedna z gwiazd ",
+        lyrics: 
+`
+Jedną z gwiazd, 
+Co Twoje imię ma 
+Tej nocy oddam Ci, 
+Ona nam wieczną miłość da. 
+Jedną z gwiazd, 
+Co Twoje imię ma 
+Tej nocy oddam Ci, 
+Ona nam wieczną miłość da. 
+
+Widzę to i jestem pewien 
+Jak nad głową wysoko w niebie 
+Tajemnice szczęścia skrywa świat. 
+Czuję to i jestem pewien, 
+Że to Bóg mi zesłał Ciebie, 
+Za to mu dziękuję tyle lat. 
+
+Ja to wiem, 
+Na niebie milion gwiazd, 
+A jedna z nich to ta 
+Co szczęście daje nam. 
+Jedną z gwiazd, 
+Co Twoje imię ma 
+Tej nocy oddam Ci, 
+Ona nam wieczną miłość da. 
+
+Tylko my, po wielu latach 
+Gdzieś na krańcach tego świata, 
+Odnajdziemy siebie, 
+Pośród wielu gwiazd. 
+Tylko Ty, bo wierzę w Ciebie 
+Na tym przewspaniałym niebie, 
+Będziesz świecić nawet tysiąc lat. 
+
+Ja to wiem, 
+Na niebie milion gwiazd, 
+A jedna z nich to ta 
+Co szczęście daje nam. 
+Jedną z gwiazd, 
+Co Twoje imię ma 
+Tej nocy oddam Ci, 
+Ona nam wieczną miłość da.
+ 
+Ja to wiem, 
+Na niebie milion gwiazd, 
+A jedna z nich to ta 
+Co szczęście daje nam. 
+Jedną z gwiazd, 
+Co Twoje imię ma 
+Tej nocy oddam Ci, 
+Ona nam wieczną miłość da. 
+`
+        },
+
+
+        {
+        title: "065 To i owo",
+        lyrics: 
+`
+Raz rano wstałem, 
+Dość czasu miałem, 
+Zaraz do parku 
+Powędrowałem. 
+Ranna przechadzka 
+To bardzo zdrowo, 
+Można oglądać 
+I to i owo. 
+
+I to i owo, 
+I tu i tam. 
+Daję wam słowo, 
+Przyjemność mam. 
+I to i owo, 
+I tu i tam. 
+Daję wam słowo, 
+Przyjemność mam. 
+
+A gdy po parku 
+Spacerowałem, 
+Piękną dzieweczkę 
+W parku poznałem. 
+Z początku miała 
+Minę surową, 
+Lecz ja jej na to 
+I to i owo. 
+
+I to i owo, 
+I tu i tam. 
+Daję wam słowo, 
+Przyjemność mam. 
+I to i owo, 
+I tu i tam. 
+Daję wam słowo, 
+Przyjemność mam. 
+
+Ach moja miła 
+Piękna dzieweczko, 
+Może usiądziesz 
+Tu nad tą rzeczką. 
+Popłyniesz łódką, 
+Łódką sportową, 
+Oglądać będziesz 
+I to i owo. 
+
+I to i owo, 
+I tu i tam. 
+Daję wam słowo, 
+Przyjemność mam. 
+I to i owo, 
+I tu i tam. 
+Daję wam słowo, 
+Przyjemność mam. 
+
+I ledwo ona 
+Do łódki wsiadła, 
+Ruszyłem wiosłem, 
+Ona wypadła. 
+Nogami w górę, 
+A na dół głową. 
+Przy tym ujrzałem 
+I to i owo. 
+
+I to i owo, 
+I tu i tam. 
+Daję wam słowo, 
+Przyjemność mam. 
+I to i owo, 
+I tu i tam. 
+Daję wam słowo, 
+Przyjemność mam. 
+
+Ja jako chłopak 
+Sprytny i młody. 
+Zaraz to dziewczę 
+Wyrwałem z wody. 
+Wszystko jej zmokło, 
+Daję wam słowo. 
+Nawet jej zmokło 
+I to i owo. 
+
+I to i owo, 
+I tu i tam. 
+Daję wam słowo, 
+Przyjemność mam. 
+I to i owo, 
+I tu i tam. 
+Daję wam słowo, 
+Przyjemność mam. 
+`
+        },
+
+        {
+        title: "066 I znowu nieprzespana noc",
+        lyrics: 
+`
+Ledwie słonko zaszło, 
+Już mnie dziewczę kusi. 
+Księżyc taki ładny, 
+Podziwiać go musi. 
+
+I znowu nieprzespana noc 
+I znowu zmarnowany dzień, 
+Czas życia krótki, 
+Napijemy się wódki. 
+I znowu nieprzespana noc 
+I znowu zmarnowany dzień. 
+Czas życia krótki, 
+Napijemy się wódki. 
+
+Na polu na trawie, 
+W lecie na sianeczku. 
+Dzień za dniem opada 
+Listek po listeczku. 
+
+I znowu nieprzespana noc 
+I znowu zmarnowany dzień, 
+Czas życia krótki, 
+Napijemy się wódki. 
+I znowu nieprzespana noc 
+I znowu zmarnowany dzień. 
+Czas życia krótki, 
+Napijemy się wódki. 
+
+W domu żona czeka 
+W pachnącej pierzynie. 
+A ja na szałasie 
+Gorzałeczkę piję. 
+
+I znowu nieprzespana noc 
+I znowu zmarnowany dzień, 
+Czas życia krótki, 
+Napijemy się wódki. 
+I znowu nieprzespana noc 
+I znowu zmarnowany dzień. 
+Czas życia krótki, 
+Napijemy się wódki. 
+
+I znowu nieprzespana noc 
+I znowu zmarnowany dzień, 
+Czas życia krótki, 
+Napijemy się wódki. 
+I znowu nieprzespana noc 
+I znowu zmarnowany dzień. 
+Czas życia krótki, 
+Napijemy się wódki.
+.`
+        },
+
+
+        {
+        title: "067 W moim ogródeczku",
+        lyrics: 
+`
+W moim ogródeczku 
+Rośnie różyczka, 
+Napój mi Maniusiu 
+Mego koniczka. 
+Nie chcę, nie napoję, 
+Bo się konia boję, 
+Bo się konia boję, 
+Bom jeszcze młoda. 
+Nie chcę, nie napoję, 
+Bo się konia boję, 
+Bo się konia boję, 
+Bom jeszcze młoda. 
+
+W moim ogródeczku 
+Rośnie rozmaryn, 
+Powiedz mi Maniusiu, 
+Kto Cię omamił? 
+Jasieńkowe oczka, 
+Jasieńkowe oczka 
+Bo się w moim sercu 
+Tak zakochały. 
+Jasieńkowe oczka, 
+Jasieńkowe oczka 
+Bo się w moim sercu 
+Tak zakochały. 
+
+W moim ogródeczku 
+Rośnie lilia, 
+Powiedz mi Maniusiu, 
+Czy będziesz moja? 
+Skądże ja mam wiedzieć 
+I tobie powiedzieć, 
+Skądże ja mam wiedzieć, 
+Czy mnie mama da. 
+Skądże ja mam wiedzieć 
+I tobie powiedzieć, 
+Skądże ja mam wiedzieć, 
+Czy mnie mama da. 
+
+Hej! 
+W moim ogródeczku 
+Rośnie jagoda, 
+Powiedz mi Maniusiu, 
+Czyś była młoda? 
+Ja żem była młoda 
+Jak w boru jagoda 
+Jak jagoda, 
+Kochaneczku mój. 
+
+Ja żem była młoda 
+Jak w boru jagoda 
+Jak w boru jagoda, 
+Kochaneczku mój. 
+Ja żem była młoda 
+Jak w boru jagoda 
+Jak w boru jagoda. 
+`
+        },
+
+        {
+        title: "068 Cicha, cicha woda",
+        lyrics: 
+`
+Hej dziewczyno młoda, 
+Czy żeś oszalała? 
+Czemuś swoje serce 
+Obcemu oddała? 
+On się nie nadaje 
+Na męża Twojego 
+Zostaw go czym prędzej, 
+Poszukaj innego 
+
+Mówili o nim: cicha, 
+Cicha, cicha woda 
+Mówili do niej wszyscy: 
+Jego się strzeż, hej! 
+A on jej ciągle szeptał 
+Czułe słowa 
+I wciąż jej mówił, 
+Że ją kocha też. 
+
+Mówili o nim: cicha, 
+Cicha, cicha woda 
+Mówili do niej wszyscy: 
+Jego się strzeż, hej! 
+A on jej ciągle szeptał 
+Czułe słowa 
+I wciąż jej mówił, 
+Że ją kocha też, hej! 
+
+Hej dziewczyno młoda, 
+Czemuś nie słuchała. 
+Jak Cię cała wioska 
+Przed nim ostrzegała. 
+Tyś nie była pierwsza, 
+Której złamał serce, 
+On tak robi każdej, 
+Co mu wpada w ręce. 
+
+Mówili o nim: cicha, 
+Cicha, cicha woda 
+Mówili do niej wszyscy: 
+Jego się strzeż, hej! 
+A on jej ciągle szeptał 
+Czułe słowa 
+I wciąż jej mówił, 
+Że ją kocha też. 
+
+Mówili o nim: cicha, 
+Cicha, cicha woda 
+Mówili do niej wszyscy: 
+Jego się strzeż, hej! 
+A on jej ciągle szeptał 
+Czułe słowa 
+I wciąż jej mówił, 
+Że ją kocha też. 
+
+Hej, opa! 
+
+Mówili o nim: cicha, 
+Cicha, cicha woda 
+Mówili do niej wszyscy: 
+Jego się strzeż. 
+A on jej ciągle szeptał 
+Czułe słowa 
+I wciąż jej mówił, 
+Że ją kocha też. 
+
+Mówili o nim: cicha, 
+Cicha, cicha woda, 
+Bo on niejedną zostawił już. 
+A Ty wsłuchana 
+W jego słowa 
+Zostałaś sama 
+Z bukietem róż, hej! 
+
+Mówili o nim: cicha, 
+Cicha, cicha woda 
+Mówili do niej wszyscy: 
+Jego się strzeż, hej! 
+A on jej ciągle szeptał 
+Czułe słowa 
+I wciąż jej mówił, 
+Że ją kocha też. 
+
+Mówili o nim: cicha, 
+Cicha, cicha woda 
+Mówili do niej wszyscy: 
+Jego się strzeż, hej! 
+A on jej ciągle szeptał 
+Czułe słowa 
+I wciąż jej mówił, 
+Że ją kocha też, hej! 
+Hej! 
+.`
+        },
+
+
+        {
+        title: "069 Icu picu",
+        lyrics: 
+`
+Niedaleko jeziora, ojojoj, 
+Stała lipka zielona, ojo jojojojoj. 
+
+Icu picu, icu picu, 
+Traweczka zielona, 
+Icu picu, icu picu, 
+Aż powyżej kolana. 
+Icu picu, icu picu, 
+Traweczka zielona, 
+Icu picu, icu picu, 
+Aż powyżej kolana. 
+
+On jej szukał za uchem, ojojoj, 
+Ona miała pod brzuchem, ojo jojojojoj. 
+
+Icu picu, icu picu, 
+Traweczka zielona, 
+Icu picu, icu picu, 
+Aż powyżej kolana. 
+Icu picu, icu picu, 
+Traweczka zielona, 
+Icu picu, icu picu, 
+Aż powyżej kolana. 
+
+Jakże ja Ci dziadu dam, ojojoj, 
+Skoro nie wiesz gdzie ja mam, ojo jojojojoj. 
+
+Icu picu, icu picu, 
+Traweczka zielona, 
+Icu picu, icu picu, 
+Aż powyżej kolana. 
+Icu picu, icu picu, 
+Traweczka zielona, 
+Icu picu, icu picu, 
+Aż powyżej kolana. 
+
+Czarne było jak wrona, ojojoj, 
+Lecz nie miało ogona, ojo jojojojoj. 
+
+Icu picu, icu picu, 
+Traweczka zielona, 
+Icu picu, icu picu, 
+Aż powyżej kolana. 
+Icu picu, icu picu, 
+Traweczka zielona, 
+Icu picu, icu picu, 
+Aż powyżej kolana. 
+
+Chciał się młody zabawić, ojojoj, 
+Ogon musiał doprawić, ojo jojojojoj. 
+
+Icu picu, icu picu, 
+Traweczka zielona, 
+Icu picu, icu picu, 
+Aż powyżej kolana. 
+Icu picu, icu picu, 
+Traweczka zielona, 
+Icu picu, icu picu, 
+Aż powyżej kolana. 
+
+Po tej całej zabawie, ojojoj, 
+Mokro było na trawie, ojo jojojojoj. 
+
+Icu picu, icu picu, 
+Traweczka zielona, 
+Icu picu, icu picu, 
+Aż powyżej kolana. 
+Icu picu, icu picu, 
+Traweczka zielona, 
+Icu picu, icu picu, 
+Aż powyżej kolana. 
+
+Po tym całym pikniku, ojojoj, 
+Nosił go na ręczniku, ojo jojojojoj. 
+
+Icu picu, icu picu, 
+Traweczka zielona, 
+Icu picu, icu picu, 
+Aż powyżej kolana. 
+Icu picu, icu picu, 
+Traweczka zielona, 
+Icu picu, icu picu, 
+Aż powyżej kolana. 
+
+Po tym całym rozruchu, ojojoj 
+Mokro było na brzuchu, ojo jojojojoj. 
+
+Icu picu, icu picu, 
+Traweczka zielona, 
+Icu picu, icu picu, 
+Aż powyżej kolana. 
+Icu picu, icu picu, 
+Traweczka zielona, 
+Icu picu, icu picu, 
+Aż powyżej kolana. 
+
+Po tej całej robocie, ojojoj 
+Majtki se schły na płocie, ojo jojojojoj. 
+
+Icu picu, icu picu, 
+Traweczka zielona, 
+Icu picu, icu picu, 
+Aż powyżej kolana. 
+Icu picu, icu picu, 
+Traweczka zielona, 
+Icu picu, icu picu, 
+Aż powyżej kolana. 
+
+Jak sę bawi wesele, ojojoj 
+Tak się bawi wesele, ojo jojojojoj. 
+
+Icu picu, icu picu, 
+Traweczka zielona, 
+Icu picu, icu picu, 
+Aż powyżej kolana. 
+Icu picu, icu picu, 
+Traweczka zielona, 
+Icu picu, icu picu, 
+Aż powyżej kolana.
+`
+        },
+
+
+        {
+        title: "070 Kukułeczka",
+        lyrics: 
+`
+Trzy razy kukułecka,
+Trzy razy kukała,
+Kiedy się Kasia z Jasiem
+Wiosną zapoznała,
+Kiedy się Kasia z Jasiem
+Wiosną zapoznała.
+
+Poślubić go nie chciała,
+Bo w głowie inny był,
+Który, oprócz Kasieńki,
+Mioł inne dziewcyny,
+Który, oprócz Kasieńki,
+Mioł inne dziewcyny.
+
+Zakukej, kukułecko,
+Zakukej jesce raz,
+Moze Jasio usłysy,
+Będzie weselił, nas,
+Moze Jasio usłysy,
+Będzie weselił, nas.
+
+Trzy razy kukułecka,
+Trzy razy kukała,
+Jasiu Kasię obłapił,
+Co miała, to dała.
+Jasiu Kasię obłapił,
+Co miała, to dała.
+
+Trzy razy kukułecka,
+Trzy razy kukała,
+Jasia, co kochoł scerze,
+Poślubić nie chciała,
+Jasia, co kochoł scerze,
+Poślubić nie chciała.
+`
+        },
+
+
+        {
+        title: "071 Wlazł kotek na płotek i mruga",
+        lyrics: 
+`
+Pod lasem zielonym u wzgórza, 
+Gdzie wąska przewija się struga, 
+Dzieweczka piękna jak róża 
+Na kotka zza płotka wciąż mruga. 
+
+I niby to szuka stokrotek, 
+Gdzie wąska przewija się struga, 
+Oczęta jej biegną za płotek, 
+Wlazł kotek na płotek i mruga. 
+
+Na na, na na, na na na, na na, 
+Na na, na na na na na na. 
+Na na, na na, na na na, na na, 
+Na na, na na na na na na. 
+
+I patrzy i patrzy i słucha, 
+Że z chłopca to istna pokusa, 
+Daj spokój, bo patrzą ludziska, 
+Daj spokój, on ukradł całusa. 
+
+Choć cały kot z niego, nie kotek, 
+A ze mną rozprawa niedługa. 
+A idźże ty sobie za płotek, 
+Wlazł kotek na płotek i mruga. 
+
+Na na, na na, na na na, na na, 
+Na na, na na na na na na. 
+Na na, na na, na na na, na na, 
+Na na, na na na na na na. 
+
+I poszedł biedny chłopczyna, 
+Co ukradł całusa jak złodziej, 
+A mała figlarna dziewczyna 
+Jak zwykle na wzgórze przychodzi. 
+
+I niby to szuka stokrotek, 
+Gdzie wąska przewija się struga, 
+Oczęta jej biegną za płotek, 
+Wlazł kotek na płotek i mruga. 
+
+Na na, na na, na na na, na na, 
+Na na, na na na na na na. 
+Na na, na na, na na na, na na, 
+Na na, na na na na na na. 
+
+Na na, na na, na na na, na na, 
+Na na, na na na na na na. 
+Na na, na na, na na na, na na, 
+Na na, na na na na na na. 
+.`
+        },
+
+
+        {
+        title: "072 Cipuleńka",
+        lyrics: 
+`
+Na gondoli, na gondoli 
+Jakaś para się całuje, 
+Wiatr gondolą lekko buja, 
+Ona trzyma go za rękę 
+I śpiewa sobie tak... 
+
+Cipu, cipu, cipuleńka, 
+Cipu, cipu, cipulaj... 
+Wiatr gondolą lekko buja, 
+Ona trzyma go za rękę 
+I śpiewa sobie tak... 
+
+Cipu, cipu, cipuleńka, 
+Cipu, cipu, cipulaj... 
+Wiatr gondolą lekko buja, 
+Ona trzyma go za rękę 
+I śpiewa sobie tak... 
+
+Nad gondolą, nad gondolą 
+Jakieś ptaszki się całują, 
+Wiatr gondolą lekko buja, 
+Ona trzyma go za skrzydło 
+I śpiewa sobie tak... 
+
+Cipu, cipu, cipuleńka, 
+Cipu, cipu, cipulaj... 
+Wiatr gondolą lekko buja, 
+Ona trzyma go za skrzydło 
+I śpiewa sobie tak... 
+
+Cipu, cipu, cipuleńka, 
+Cipu, cipu, cipulaj... 
+Wiatr gondolą lekko buja, 
+Ona trzyma go za skrzydło 
+I śpiewa sobie tak... 
+
+Pod gondolą, pod gondolą 
+Jakieś rybki się całują, 
+Wiatr gondolą lekko buja, 
+Ona trzyma go za płetwę 
+I śpiewa sobie tak... 
+
+Cipu, cipu, cipuleńka, 
+Cipu, cipu, cipulaj... 
+Wiatr gondolą lekko buja, 
+Ona trzyma go za płetwę 
+I śpiewa sobie tak... 
+
+Cipu, cipu, cipuleńka, 
+Cipu, cipu, cipulaj... 
+Wiatr gondolą lekko buja, 
+Ona trzyma go za płetwę 
+I śpiewa sobie tak... 
+
+A gondolarz na gondoli 
+Kawalerem kiedyś był 
+I choć lat minęła kupa, 
+Nie zapomniał, co to dupa, 
+Nie zapomniał nigdy, nie... 
+
+Cipu, cipu, cipuleńka, 
+Cipu, cipu, cipulaj... 
+Wiatr gondolą lekko buja, 
+Ona trzyma go za rurę 
+I śpiewa sobie tak... 
+
+Cipu, cipu, cipuleńka, 
+Cipu, cipu, cipulaj... 
+Wiatr gondolą lekko buja, 
+Ona trzyma go za rurę 
+I śpiewa sobie tak..
+`
+        },
+
+        {
+        title: "073 A teraz idziemy na jednego",
+        lyrics: 
+`
+A teraz idziemy na jednego, 
+A teraz będziemy wódzię pić. 
+A teraz idziemy na drugiego, 
+A teraz będziemy wódzię pić. 
+
+Bo kto nie pije, 
+Ten krótko żyje, 
+Bo kto nie pije, 
+Ten smutny zawsze jest, 
+Bo my bez picia 
+Nie znamy życia, 
+No, bo bez picia 
+Nam smutno zawsze jest. 
+
+A teraz idziemy na trzeciego, 
+A teraz będziemy wódzię pić. 
+A teraz idziemy na czwartego, 
+A teraz będziemy wódzię pić. 
+
+Bo kto nie pije, 
+Ten krótko żyje, 
+Bo kto nie pije, 
+Ten smutny zawsze jest, 
+Bo my bez picia 
+Nie znamy życia, 
+No, bo bez picia 
+Nam smutno zawsze jest. 
+
+A teraz idziemy na piątego, 
+A teraz będziemy wódzię pić. 
+A teraz idziemy na szóstego, 
+A teraz będziemy wódzię pić. 
+
+Bo kto nie pije, 
+Ten krótko żyje, 
+Bo kto nie pije, 
+Ten smutny zawsze jest, 
+Bo my bez picia 
+Nie znamy życia, 
+No, bo bez picia 
+Nam smutno zawsze jest. 
+
+Bo kto nie pije, 
+Ten krótko żyje, 
+Bo kto nie pije, 
+Ten smutny zawsze jest, 
+Bo my bez picia 
+Nie znamy życia, 
+No, bo bez picia 
+Nam smutno zawsze jest.
+.`
+        },
+
+
+        {
+        title: "074 Kareta",
+        lyrics: 
+`
+Rano przy gościńcu 
+Z góry od lat dziesięciu 
+Nikt nie przechodził 
+Pies ani złodziej. 
+
+Pasterz gra na fujarce 
+I jak to zwykle w bajce 
+Śnił, że z daleka 
+Złocista kareta gościńcem mknie. 
+
+Czy tędy nie jechała 
+Kareta moja mała, 
+Moja tęsknota, 
+Kareta złota. 
+
+Czy tędy nie jechała 
+Kareta moja mała, 
+Moja tęsknota, 
+Kareta złota. 
+
+Boso po białej rosie 
+Fujarkę wziął i poszedł 
+Na miejskich brukach 
+Karety szukać. 
+
+Mijają już jesienie, 
+Nie spełnią się marzenia, 
+Bo na tym świecie 
+O złotej karecie nie słyszał nikt. 
+
+Czy tędy nie jechała 
+Kareta moja mała, 
+Moja tęsknota, 
+Kareta złota. 
+
+Czy tędy nie jechała 
+Kareta moja mała, 
+Moja tęsknota, 
+Kareta złota. 
+
+Czy tędy nie jechała 
+Kareta moja mała, 
+Moja tęsknota, 
+Kareta złota. 
+
+Czy tędy nie jechała 
+Kareta moja mała, 
+Moja tęsknota, 
+Kareta złota. 
+`
+        },
+
+
+        {
+        title: "075 Hej, na Krakowskim Rynku",
+        lyrics: 
+`
+Hej, na Krakowskim Rynku 
+Maki i powoje, maki i powoje, 
+Chłopcy i dziewczęta, malowane stroje. 
+Chłopcy i dziewczęta, malowane stroje. 
+Juh! Juh! 
+
+Hej, na Krakowskim Rynku 
+Kręcą się górale, kręcą się górale, 
+Sprzedają serdaki, kupują korale. 
+Sprzedają serdaki, kupują korale. 
+Juh! Juh! Juh! 
+
+Hej, na Krakowskim Rynku 
+Gołębie wzleciały, gołębie wzleciały, 
+Słychać jak tam grają mariackie hejnały. 
+Słychać jak tam grają mariackie hejnały.
+ 
+Na Wawel, na Wawel 
+Krakowiaczku żwawy, 
+Krakowiaczku żwawy, 
+Podziwiać, potęsknić nad pomnikiem sławy. 
+Podziwiać, potęsknić nad pomnikiem sławy. 
+
+Hej, na Krakowskim Rynku 
+Maszkary się śmieją, maszkary się śmieją, 
+Jak na rusztowaniach murarze się chwieją. 
+Jak na rusztowaniach murarze się chwieją. 
+
+Hej, na Krakowskim Rynku 
+Kwiaciareczki młode, kwiaciareczki młode, 
+Adaś mieść podziwia ciągle ich urodę. 
+Adaś mieść podziwia ciągle ich urodę. 
+
+Nasz Lajkonik, ten Lajkonik, 
+Po Krakowie ciągle goni! 
+Lajkoniku laj, laj, poprzez cały kraj, kraj, 
+Lajkoniku laj, laj, poprzez cały kraj. 
+
+Lajkoniku laj, laj, poprzez cały kraj, kraj, 
+Lajkoniku laj, laj, poprzez cały kraj.
+`
+        },
+
+        {
+        title: "076 Pij , bracie pij",
+        lyrics: 
+`
+Za ręce wszyscy chwyćmy się 
+Raz, dwa, szufa! 
+By wspólnie śpiewać pieśni te 
+Raz, dwa, szufa! 
+W biesiadzie z piwkiem w dłoni swej 
+Raz, dwa, szufa! 
+
+Podnieśmy wspólnie toast ten, 
+Za zdrowie trzeba napić się, 
+Niech kufle rozkołyszą się, 
+Śpiewajmy więc refren ten: 
+
+Pij, pij, pij, bracie, pij, 
+Na starość torba i kij. 
+Pij, pij, pij, bracie, pij, 
+Na starość torba i kij. 
+
+Wczoraj grałem w sześćdziesiąt sześć, 
+A dzisiaj nie mam co jeść. 
+Wczoraj grałem w sześćdziesiąt sześć, 
+A dzisiaj nie mam co jeść. 
+
+I w lewo, i w prawo, i w przód, i w tył 
+Żebyś, bracie, zdrowy był. 
+I w lewo, i w prawo, i w przód, i w tył 
+Byś, bracie, zdrowy był. 
+
+W lewo, w prawo! Hej! 
+W lewo, w prawo! Hej! 
+
+Za ręce wszyscy chwyćmy się 
+Raz, dwa, szufa! 
+By wspólnie śpiewać pieśni te 
+Raz, dwa, szufa! 
+W biesiadzie z piwkiem w dłoni swej 
+Raz, dwa, szufa! 
+
+Podnieśmy wspólnie toast ten, 
+Za zdrowie trzeba napić się, 
+Niech kufle rozkołyszą się, 
+Śpiewajmy więc refren ten... 
+Hej! Hej! Hej! Hej! 
+.`
+        },
+
+
+        {
+        title: "077 Cyganeria",
+        lyrics: 
+`
+Znają nas knajpki i koty w zaułkach, 
+Letnią nocą lubimy włóczyć się. 
+Łatwo nas zgubić i łatwo odszukać 
+Śmiech przed nami biegnie i gitary dźwięk. 
+
+Już późno, a nam się wcale nie chce spać, 
+Głęboka północ zegarów graniem wita nas. 
+Znów dzień przeminął 
+Dał może mniej, niż pragnął dać. 
+Czerwone wino sączyć będziemy aż do dna. 
+
+Nasze piosenki zbierane z ulicy 
+Mają wszystko, co nam przynosi dzień: 
+Szczyptę radości, kropelkę goryczy, 
+Wiele lat miłości i zawodu cień. 
+
+Już późno, a nam się wcale nie chce spać, 
+Głęboka północ zegarów graniem wita nas. 
+Znów dzień przeminął 
+Dał może mniej, niż pragnął dać. 
+Czerwone wino sączyć będziemy aż do dna. 
+
+Już późno, a nam ta noc nie daje spać, 
+Głęboka północ cygańską drogą wiedzie nas. 
+Znów dzień przeminął 
+Nie wszystkim jutro szczęście da. 
+Czerwone wino będziemy sączyć aż po brzask.
+`
+        },
+
+        {
+        title: "078 Zwycięży orzeł biały",
+        lyrics: 
+`
+Jak długo w sercu naszym 
+Choć kropla polskiej krwi, 
+Jak długo w sercach naszych 
+Miłość Ojczyzny tkwi. 
+
+Stać będzie kraj nasz cały, 
+Stać będzie Piastów gród, 
+Zwycięży Orzeł Biały, 
+Zwycięży polski lud. 
+
+Stać będzie kraj nasz cały, 
+Stać będzie Piastów gród, 
+Zwycięży Orzeł Biały, 
+Zwycięży polski lud. 
+
+Jak długo Wisła wody 
+Na Bałtyk będzie słać, 
+Jak długo polskie grody 
+Nad Wisłą będą stać. 
+
+Stać będzie kraj nasz cały, 
+Stać będzie Piastów gród, 
+Zwycięży Orzeł Biały, 
+Zwycięży polski lud. 
+
+Stać będzie kraj nasz cały, 
+Stać będzie Piastów gród, 
+Zwycięży Orzeł Biały, 
+Zwycięży polski lud. 
+
+Jak długo z gór karpackich 
+Brzmi polskiej pieśni ton, 
+Jak długo na Wawelu, 
+Zygmunta bije dzwon. 
+
+Stać będzie kraj nasz cały, 
+Stać będzie Piastów gród, 
+Zwycięży Orzeł Biały, 
+Zwycięży polski lud. 
+
+Stać będzie kraj nasz cały, 
+Stać będzie Piastów gród, 
+Zwycięży Orzeł Biały, 
+Zwycięży polski lud. 
+
+Już wzniósł się Orzeł Biały, 
+Tyś Boże sprawił cud: 
+Zwycięstwo polskiej sławy 
+Ogląda polski lud! 
+
+Stać będzie kraj nasz cały, 
+Stać będzie Piastów gród, 
+Zwycięży Orzeł Biały, 
+Zwycięży polski lud. 
+
+Stać będzie kraj nasz cały, 
+Stać będzie Piastów gród, 
+Zwycięży Orzeł Biały, 
+Zwycięży polski lud. 
+.`
+        },
+
+
+        {
+        title: "079 W murowanej piwnicy",
+        lyrics: 
+`
+W murowanej piwnicy... U! 
+Tańcowali zbójnicy... U! 
+Kozali se piknie grać... U! 
+I na nózki spozirać... U! 
+Kozali se piknie grać... U! 
+I na nózki spozirać. 
+
+Hej! 
+
+W murowanej piwnicy, 
+Tańcowali zbójnicy. 
+Kozali se piknie grać 
+I na nózki spozirać. 
+Kozali se piknie grać 
+I na nózki spozirać. 
+
+Tańcowołbym kiebym mógł, 
+Kiebym ni mioł krzywych nóg. 
+Ale krzywe nogi mom, 
+Co podskoce, to się gnom. 
+Ale krzywe nogi mom, 
+Co podskoce, to się gnom. 
+
+Juu hu hu hu hu! 
+
+Zasiali górale owies, owies. 
+Od końca, do końca, tak jest, tak jest. 
+Zasiali górale proso, proso. 
+Nie będą chodzili boso, boso. 
+
+Hej! 
+
+Tam na polu bombelica 
+Bombela, bombela, 
+Żadna mi się nie podoba, 
+Tylko ta, tylko ta. 
+Tam na polu bombelica 
+Bombela, bombela, 
+Żadna mi się nie podoba, 
+Tylko ta, tylko ta. 
+
+Zasiali górale owies, owies. 
+Od końca, do końca, tak jest, tak jest. 
+Zasiali górale proso, proso. 
+Nie będą chodzili boso, boso. 
+
+Hej! 
+
+Zasiali górale owies, owies. 
+Od końca, do końca, tak jest, tak jest. 
+Zasiali górale żyto, żyto. 
+Od końca, do końca wszystko, wszystko. 
+
+Hej! 
+
+Tam na polu bombelica 
+Bombela, bombela, 
+Żadna mi się nie podoba, 
+Tylko ta, tylko ta. 
+Tam na polu bombelica 
+Bombela, bombela, 
+Żadna mi się nie podoba, 
+Tylko ta, tylko ta. 
+
+Jii! Ha! 
+
+Górol gonił górolko, 
+Potargoł jej sukienko, 
+A górolka za niom, za niom, 
+Potargała gacie na niom, 
+A górolka za niom, za niom, 
+Potargała gacie na niom. 
+
+Z góry, z góry, nie z wysoka 
+Skocył diobeł do potoka, 
+Do potoka głębokiego, 
+Co nie wyjdzie nigdy z niego, 
+Do potoka głębokiego, 
+Co nie wyjdzie nigdy z niego. 
+
+Ha! 
+
+W murowanej piwnicy, 
+Tańcowali zbójnicy. 
+Kozali se piknie grać 
+I na nózki spozirać. 
+Kozali se piknie grać 
+I na nózki spozirać. 
+
+Tańcowołbym kiebym mógł, 
+Kiebym ni mioł krzywych nóg. 
+Ale krzywe nogi mom, 
+Co podskoce, to się gnom. 
+Ale krzywe nogi mom, 
+Co podskoce, to się gnom. 
+
+Hej! 
+
+Za górami, za lasami, za dolinami. 
+Pobili się dwaj górale ciupagami. 
+Hej górole, nie bijta się, 
+Ma górolka dwa warkoce, 
+Podzielita się. 
+Hej górole, nie bijta się, 
+Ma górolka dwa warkoce, 
+Podzielita się. 
+
+Polecka chopcy! 
+Juu! 
+
+Tam na polu bombelica 
+Bombela, bombela, 
+Żadna mi się nie podoba, 
+Tylko ta, tylko ta. 
+Tam na polu bombelica 
+Bombela, bombela, 
+Żadna mi się nie podoba, 
+Tylko ta, tylko ta. 
+
+Hej, hej, hej, hej bombeli, bombela! 
+Hej, hej, hej, hej tylko ta, tylko ta! 
+Hej, hej, hej, hej bombeli, bombela! 
+Hej, hej, hej, hej tylko ta, tylko ta! 
+
+Juu hu hu hu hu! 
+
+Tam na polu bombelica 
+Bombela, bombela, 
+Żadna mi się nie podoba, 
+Tylko ta, tylko ta. 
+Tam na polu bombelica 
+Bombela, bombela, 
+Żadna mi się nie podoba, 
+Tylko ta, tylko ta. 
+
+Hej, hej, hej, hej bombeli, bombela! 
+Hej, hej, hej, hej tylko ta, tylko ta! 
+Hej, hej, hej, hej bombeli, bombela! 
+Hej, hej, hej, hej tylko ta, tylko ta! 
+
+Hej! 
+`
+        },
+
+
+        {
+        title: "080 Czerwone jabłuszko",
+        lyrics: 
+`
+Czerwone jabłuszko 
+Przekrojone na krzyż, 
+Czemu ty dziewczyno 
+Krzywo na mnie patrzysz? 
+
+Gęsi za wodą, kaczki za wodą 
+Uciekaj dziewczyno, bo cię pobodą. 
+Ja ci buzi dam, ty mi buzi dasz 
+Ja cię nie wydam, ty mnie nie wydasz. 
+
+Mazurek, mazureczek, 
+Oberek, obereczek, 
+Kujawiak, kujawiaczek 
+Choćże Maryś, choćże, choć, choć. 
+
+Czerwone jabłuszko, 
+Po ziemi się toczy. 
+Tego chłopca kocham, 
+Co ma czarne oczy. 
+
+Gęsi za wodą, kaczki za wodą 
+Uciekaj dziewczyno, bo cię pobodą. 
+Ja ci buzi dam, ty mi buzi dasz 
+Ja cię nie wydam, ty mnie nie wydasz. 
+
+Mazurek, mazureczek, 
+Oberek, obereczek, 
+Kujawiak, kujawiaczek 
+Choćże Maryś, choćże, choć, choć. 
+
+Żebym ja wiedziała, 
+Że ty chłopak stały 
+To by moje oczy, za tobą patrzały. 
+
+Gęsi za wodą, kaczki za wodą 
+Uciekaj dziewczyno, bo cię pobodą. 
+Ja ci buzi dam, ty mi buzi dasz 
+Ja cię nie wydam, ty mnie nie wydasz. 
+
+Mazurek, mazureczek, 
+Oberek, obereczek, 
+Kujawiak, kujawiaczek 
+Choćże Maryś, choćże, choć, choć. 
+
+Czerwone jabłuszko 
+Już mi w zębach chrzęści, 
+A moja dziewczyna ma 
+Już lat czterdzieści. 
+
+Gęsi za wodą, kaczki za wodą 
+Uciekaj dziewczyno, bo cię pobodą. 
+Ja ci buzi dam, ty mi buzi dasz 
+Ja cię nie wydam, ty mnie nie wydasz. 
+
+Mazurek, mazureczek, 
+Oberek, obereczek, 
+Kujawiak, kujawiaczek 
+Choćże Maryś, choćże, choć, choć. 
+`
+        },
+
+
+        {
+        title: "081 Biały miś",
+        lyrics: 
+`
+Biały miś, biały miś dla dziewczyny, 
+Którą kochał i kochał będę wciąż, 
+Lecz dziewczyna, lecz dziewczyna 
+Jest już z innym a haha 
+I pozostał mi po niej, smutek żal. 
+
+Hej dziewczyno, aha... 
+Spójrz na misia, ahaha, 
+On przypomni, on przypomni chłopca ci. 
+Nieszczęśliwego aha, 
+Białego misia, ahaha, 
+Który w oczach ma tylko same łzy. 
+
+Płynie czas, płynie czas 
+Jak ta rzeka, ahaha... 
+I nie wrócą, nie wrócą tamte dni. 
+
+W moim sercu, w moim sercu 
+Jest dziś rana ahaha, 
+Którą zetrzeć możesz tylko ty. 
+
+Hej dziewczyno, aha... 
+Spójrz na misia, ahaha, 
+On przypomni, on przypomni chłopca ci. 
+Nieszczęśliwego aha, 
+Białego misia, ahaha, 
+Który w oczach ma tylko same łzy. 
+
+Hej dziewczyno, aha... 
+Spójrz na misia, ahaha, 
+On przypomni, on przypomni chłopca ci. 
+Nieszczęśliwego aha, 
+Białego misia, ahaha, 
+Który w oczach ma tylko same łzy. 
+
+Hej dziewczyno, aha... 
+Spójrz na misia, ahaha, 
+On przypomni, on przypomni chłopca ci. 
+Nieszczęśliwego aha, 
+Białego misia, ahaha, 
+Który w oczach ma tylko same łzy. 
+.`
+        },
+
+
+        {
+        title: "082 Jestem młoda wdowa",
+        lyrics: 
+`
+Mam sąsiadkę tuż za ścianą, 
+Piękną wdowę ukochaną, 
+Która mówi wciąż: 
+Przydałby mi się mąż. 
+Bo u wdowy chleb gotowy, 
+O żeniaczce nie ma mowy, 
+A pal ją tam sześć! 
+Byle było co jeść. 
+
+Jestem młoda wdowa, 
+Za mąż wyjść gotowa, 
+Za młodego męża, 
+Który kochać umie. 
+Bo serduszko moje, 
+Nie da mi spokoju, 
+Jeśli chcesz, to mów: 
+Dzisiaj zaręczyny, jutro ślub. 
+
+Oddałam ja szczęścia mało, 
+Krótko serce moje grzało, 
+Mój kochany mąż, 
+Zostawił mnie na wciąż. 
+Na mnie teraz zerka każdy, 
+Wie, że dobrze jest u wdowy, 
+Komu miłość dam, 
+Kiedy męża nie mam? 
+
+Jestem młoda wdowa, 
+Za mąż wyjść gotowa, 
+Za młodego męża, 
+Który kochać umie. 
+Bo serduszko moje, 
+Nie da mi spokoju, 
+Jeśli chcesz, to mów: 
+Dzisiaj zaręczyny, jutro ślub. 
+
+Serce me pełne miłości, 
+Płacze często, żal młodości, 
+Los, jak niby wiatr, 
+Zerwał mi księcia kwiat. 
+Jestem miła, krew gorąca, 
+Temu taka niecierpliwa, 
+I tak śpiewam wciąż: 
+Przydałby mi się mąż. 
+
+Jestem młoda wdowa, 
+Za mąż wyjść gotowa, 
+Za młodego męża, 
+Który kochać umie. 
+Bo serduszko moje, 
+Nie da mi spokoju, 
+Jeśli chcesz, to mów: 
+Dzisiaj zaręczyny, jutro ślub. 
+`
+        },
+
+        {
+        title: "083 Wszystkie rybki śpią w jeziorze",
+        lyrics: 
+`
+Czy widok lepszy znasz, 
+Czy jest piękniejsza rzecz, 
+Jak zastawiony stół, 
+A w szkle złocista ciecz. 
+
+Kufelek dobry jest, 
+A jeszcze lepiej dwa. 
+A już najlepiej pić, 
+Do następnego dnia. 
+
+Wszystkie rybki śpią w jeziorze, 
+Pewnie powinno tak być. 
+Jedna rybka spać nie może, 
+Bo pod nią będziemy pić. 
+
+A ty stary nie kręć gitary, 
+Tiu laj la, tiu laj la laj... 
+Nie zawracaj kontra pary, 
+Tiu laj la, tiu laj la laj... 
+
+Pytała się pani, 
+Pewnego doktora, 
+Czy lepiej dać z rana, 
+Czy lepiej z wieczora. 
+
+Z wieczora dobrze jest, 
+By się dobrze spało. 
+A rano poprawić, 
+By się pamiętało. 
+
+Wszystkie rybki śpią w jeziorze: 
+Duży karp, sum oraz leszcz. 
+Jedna rybka spać nie może, 
+Bo się chce bawić na fest. 
+
+A ty stary nie kręć gitary, 
+Tiu laj la, tiu laj la laj... 
+Nie zawracaj kontra pary, 
+Tiu laj la, tiu laj la laj... 
+
+Wieczorem piękne sny, 
+To wszystko wiesz i ty. 
+W miłości dobry znak, 
+Bo już się dzieje tak. 
+
+Doktorku kochany, 
+Ja wracam do mamy. 
+I tak dziękuję ci, 
+Że radę dałeś mi. 
+
+Wszystkie rybki śpią w jeziorze, 
+Pewnie powinno tak być. 
+Jedna rybka spać nie może, 
+Bo pod nią będziemy pić. 
+
+A ty stary nie kręć gitary, 
+Tiu laj la, tiu laj la laj... 
+Nie zawracaj kontra pary, 
+Tiu laj la, tiu laj la laj... 
+Wszystkie rybki śpią w jeziorze, 
+Pewnie powinno tak być. 
+Jedna rybka spać nie może, 
+Bo pod nią będziemy pić. 
+
+A ty stary nie kręć gitary, 
+Tiu laj la, tiu laj la laj... 
+Nie zawracaj kontra pary, 
+Tiu laj la, tiu laj la laj... 
+
+Wszystkie rybki śpią w jeziorze, 
+Pewnie powinno tak być. 
+Jedna rybka spać nie może, 
+Bo pod nią będziemy pić. 
+
+A ty stary nie kręć gitary.
+.`
+        },
+
+
+        {
+        title: "084 W zielonym gaju",
+        lyrics: 
+`
+Słoneczko zaszło, czyli zagasło 
+I już się ściemnia przed wieczorem. 
+Słoneczko zaszło, czyli zagasło 
+I już się ściemnia przed wieczorem. 
+
+W zielonym gaju, ptaszki śpiewają, 
+Ptaszki śpiewają, pod Jaworem. 
+W zielonym gaju, ptaszki śpiewają, 
+Ptaszki śpiewają, pod Jaworem. 
+
+Słoneczko zaszło, czyli zagasło 
+I gwiazdy świecą, gdzieś nad borem. 
+Słoneczko zaszło, czyli zagasło 
+I gwiazdy świecą, gdzieś nad borem. 
+
+W zielonym gaju, ptaszki śpiewają, 
+Ptaszki śpiewają, pod Jaworem. 
+
+Nie mówcie gwiazdki i ty, księżycu, 
+Coście widzieli dziś wieczorem. 
+Nie mówcie gwiazdki i ty, księżycu, 
+Coście widzieli dziś wieczorem. 
+
+W zielonym gaju, ptaszki śpiewają, 
+Ptaszki śpiewają, pod Jaworem. 
+W zielonym gaju, ptaszki śpiewają, 
+Ptaszki śpiewają, pod Jaworem. 
+
+Śpiewam, ja śpiewam, a serce płacze, 
+Kiedy cię, luba, znów zobaczę? 
+Śpiewam, ja śpiewam, a serce płacze, 
+Kiedy cię, luba, znów zobaczę? 
+
+W zielonym gaju, ptaszki śpiewają, 
+Ptaszki śpiewają, pod Jaworem. 
+`
+        },
+
+
+        {
+        title: "085 Na dancingu tańczą goście",
+        lyrics: 
+`
+Na dancingu tańczą goście, 
+Cygan na gitarze gra, 
+Otwarł serce swe na oścież, 
+Z ust płynie melodia ta: 
+
+Pod niebem chciałbym być, 
+Z taborem chciałbym iść, 
+Lecz muszę ludziom grać, 
+Co noc jak dziś. 
+
+Pod niebem chciałbym być, 
+Z taborem chciałbym iść, 
+Lecz muszę ludziom grać, 
+Co noc jak dziś. 
+
+Ludzie patrzą na Cygana 
+Podziwiają jego grę, 
+A on szepcze: ukochana 
+Jak ja bardzo męczę się. 
+
+Tyś odjechała w świat, 
+Z tobą cygańska brać, 
+Ja pozostałem sam 
+I muszę grać. 
+
+Tyś odjechała w świat, 
+Z tobą cygańska brać, 
+Ja pozostałem sam 
+I muszę grać. 
+
+Ach kto go zrozumieć zdoła? 
+Jego smutek, jego żal. 
+Goście bawią się dokoła, 
+A on wciąż spogląda w dal. 
+
+Oj łkaj gitaro łkaj, 
+Płacz tak jak płaczę ja, 
+Serdecznym bólem łkaj 
+Żałośnie łkaj. 
+
+Oj łkaj gitaro łkaj, 
+Płacz tak jak płaczę ja, 
+Serdecznym bólem łkaj 
+Żałośnie łkaj. 
+
+Zrozumiała żal gitara 
+I zaczęła dalej grać. 
+Zajęczała i załkała 
+I wypadła jemu z rąk. 
+
+I nikt nie słyszał już 
+Cygańskich skarg i łez. 
+Cygan na zawsze znikł, 
+Gitara też. 
+
+I nikt nie słyszał już 
+Cygańskich skarg i łez. 
+Cygan na zawsze znikł, 
+Gitara też. 
+
+Na dancingu gwar już ucichł, 
+Goście już rozeszli się, 
+Cygan swą gitarę rzucił 
+I pomyślał: Iść czy nie? 
+
+I nikt nie słyszał już 
+Cygańskich skarg i łez, 
+Cygan na zawsze znikł, 
+Gitara też. 
+
+I nikt nie słyszał już 
+Cygańskich skarg i łez, 
+Cygan na zawsze znikł, 
+Gitara też. 
+`
+        },
+
+        {
+        title: "086 Zagraj mi piękny Cyganie",
+        lyrics: 
+`
+Zagraj mi piękny Cyganie, 
+Zagraj piosenkę sprzed lat, 
+Zagraj mi pieśń o miłości, 
+Może ostatni już raz. 
+Zagraj mi pieśń o miłości, 
+Może ostatni już raz. 
+
+Zły los nas kiedyś rozdzieli 
+I będziesz daleko ty, 
+Po szczęściu, które przeżyłem, 
+Zostały mi tylko łzy. 
+Po szczęściu, które przeżyłem, 
+Zostały mi tylko łzy. 
+
+Pójdę ja w szeroki świat, 
+Bo mam już dwadzieścia lat, 
+Znajdę ja sobie dziewczynę, 
+Która mi serce swe da. 
+Znajdę ja sobie dziewczynę, 
+Która mi serce swe da. 
+
+Odda mi serce i duszę, 
+Odda mi wszystko, co ma, 
+Da mi na drogę całusa, 
+Znów pójdę w szeroki świat. 
+Da mi na drogę całusa, 
+Znów pójdę w szeroki świat. 
+
+Żegnajcie góry, doliny, 
+Gdzie cytrusowy jest gaj, 
+Żegnaj, ach żegnaj kochana, 
+Ja idę w nieznaną dal. 
+Żegnaj, ach żegnaj kochana, 
+Ja idę w nieznaną dal. 
+
+Jeśli nie zginę i wrócę, 
+Rzucę karabin i nóż, 
+Wrócę do ciebie jedyna 
+I ucałuję cię znów. 
+Wrócę do ciebie jedyna 
+I ucałuję cię znów.
+.`
+        },
+
+
+        {
+        title: "087 Zielony mosteczek ugina się",
+        lyrics: 
+`
+Zielony mosteczek ugina się 
+Zielony mosteczek ugina się 
+Trawka na nim rośnie, nie sieka się 
+Trawka na nim rośnie, nie sieka się 
+
+Żebym ja ten mostek harendował 
+Żebym ja ten mostek harendował 
+Tobym go wylepił, wytręgował 
+Tobym go wylepił, wytręgował 
+
+Żebym ja tę łąkę arendował 
+Żebym ja tę łąkę arendował 
+Tobym ja mosteczek wyrychtował 
+Tobym ja mosteczek wyrychtował 
+Wyrychtowałbym go i wygładził 
+Wyrychtowałbym go i wygładził 
+I ciebie, dziewczyno, tam posadził 
+I ciebie, dziewczyno, tam posadził 
+
+Zielony mosteczek ugina się 
+Zielony mosteczek ugina się 
+Trawka na nim rośnie, nie sieka się 
+Trawka na nim rośnie, nie sieka się 
+
+Żebym ja tę łąkę arendował 
+Żebym ja tę łąkę arendował 
+Tobym ja mosteczek wyrychtował 
+Tobym ja mosteczek wyrychtował 
+
+Czerwone i białe róże sadził 
+Czerwone i białe róże sadził 
+I ciebie, dziewczyno, odprowadził 
+I ciebie, dziewczyno, odprowadził 
+Odprowadziłbym cię aż do lasa 
+Odprowadziłbym cię aż do lasa 
+A potem zawołał hopsasasa! 
+A potem zawołał hopsasasa!
+`
+        },
+
+        {
+        title: "088 Gorzałka zawsze dobra jest",
+        lyrics: 
+`
+Gorzałka zawsze dobra jest,
+Gorzałka zawsze dobra jest,
+Bo ją piją gospodarze
+I sprzedają za nią zboże.
+Gorzałka zawsze dobra jest.
+Bo ją piją gospodarze
+I sprzedają za nią zboże.
+Gorzałka zawsze dobra jest.
+
+Gorzałka zawsze dobra jest,
+Gorzałka zawsze dobra jest,
+Bo chłopacy ją pijają,
+Jak popiją, to kochają.
+Gorzałka zawsze dobra jest.
+Bo chłopacy ją pijają,
+Jak popiją, to kochają.
+Gorzałka zawsze dobra jest.
+
+Gorzałka zawsze dobra jest,
+Gorzałka zawsze dobra jest,
+Bo ją pije stara babka
+Jak wypije, hop do dziadka.
+Gorzałka zawsze dobra jest.
+Bo ją pije stara babka
+Jak wypije, hop do dziadka.
+Gorzałka zawsze dobra jest.
+
+Gorzałka zawsze dobra jest,
+Gorzałka zawsze dobra jest,
+Bo my także ją pijamy,
+Jak popijem, lepiej gramy.
+Gorzałka zawsze dobra jest.
+Bo my także ją pijamy,
+Jak popijem, lepiej gramy.
+Gorzałka zawsze dobra jest.
+
+Bo my także ją pijamy,
+Jak popijem, lepiej gramy.
+Gorzałka zawsze dobra jest.
+Bo my także ją pijamy,
+Jak popijem, lepiej gramy.
+Gorzałka zawsze dobra jest.
+
+Bo my także ją pijamy,
+Jak popijem, lepiej gramy.
+Gorzałka zawsze dobra jest.
+Bo my także ją pijamy,
+Jak popijem, lepiej gramy.
+Gorzałka zawsze dobra jest.
+
+Bo my także ją pijamy,
+Jak popijem, lepiej gramy.
+Gorzałka zawsze dobra jest.
+Bo my także ją pijamy,
+Jak popijem, lepiej gramy.
+Gorzałka zawsze dobra jest.
+.`
+        },
+
+
+        {
+        title: "089 Wiła wianki",
+        lyrics: 
+`
+Tam, nad Wisłą, w dolinie siedziała dziewczyna,
+była piękna, jak różany kwiat.
+Tam, nad Wisłą, w dolinie siedziała dziewczyna,
+była piękna, jak różany kwiat.
+Maki i róże zbierała sobie.
+Maki i róże zbierała sobie.
+
+Wiła wianki i rzucała je do falującej wody,
+wiła wianki i rzucała je do wody.
+Wiła wianki i rzucała je do falującej wody,
+wiła wianki i rzucała je do wody.
+
+A gdy ona nad Wisła te wianki wiła,
+przyszedł do niej żołnierzyk młody.
+A gdy ona nad Wisła te wianki wiła,
+przyszedł do niej żołnierzyk młody.
+"Miła, ach miła" - tak rzecze do niej.
+"Miła, ach miła" - tak rzecze do niej.
+
+Wiła wianki i rzucała je do falującej wody,
+wiła wianki i rzucała je do wody.
+Wiła wianki i rzucała je do falującej wody,
+wiła wianki i rzucała je do wody.
+
+Wiła wianki i rzucała je do falującej wody,
+wiła wianki i rzucała je do wody.
+Wiła wianki i rzucała je do falującej wody,
+wiła wianki i rzucała je do wody.
+
+Nie minęło już więcej, niż dziewięć miesięcy,
+siedzi ona nad Wisłą, płacze.
+Nie minęło już więcej, niż dziewięć miesięcy,
+siedzi ona nad Wisłą, płacze.
+Miłość, ach miłość, zdradziłaś ty mnie.
+Miłość, ach miłość, zdradziłaś ty mnie.
+
+Wiła wianki i rzucała je do falującej wody,
+wiła wianki i rzucała je do wody.
+Wiła wianki i rzucała je do falującej wody,
+wiła wianki i rzucała je do wody.
+`
+        },
+
+
+        {
+        title: "090 ",
+        lyrics: 
+`
+
+
+`
+        },
+
+
+        {
+        title: "091 ",
+        lyrics: 
+`
+.`
+        },
+
+
+        {
+        title: "092 ",
+        lyrics: 
+`
+`
+        },
+
+        {
+        title: "093 ",
+        lyrics: 
+`
+.`
+        },
+
+
+        {
+        title: "094 ",
+        lyrics: 
+`
+`
+        },
+
+
+        {
+        title: "095 ",
+        lyrics: 
+`
+`
+        },
+
+        {
+        title: "096 ",
+        lyrics: 
+`
+.`
+        },
+
+
+        {
+        title: "097 ",
+        lyrics: 
+`
+`
+        },
+
+        {
+        title: "098 ",
+        lyrics: 
+`
+.`
+        },
+
+
+        {
+        title: "099 ",
+        lyrics: 
+`
+`
+        },
+
+
+        {
+        title: "100 ",
+        lyrics: 
+`
+`
+        }
+
+
+
+
+  ];
+
+    const home = document.getElementById("home");
+    const songPage = document.getElementById("songPage");
+    const songList = document.getElementById("songList");
+    const songTitle = document.getElementById("songTitle");
+    const lyrics = document.getElementById("lyrics");
+
+    function showSong(index) {
+      const song = songs[index];
+
+      songTitle.textContent = song.title;
+      lyrics.textContent = song.lyrics;
+
+      home.hidden = true;
+      songPage.hidden = false;
+
+      window.scrollTo(0, 0);
+      history.pushState({ songIndex: index }, "");
+    }
+
+    function showHome() {
+      songPage.hidden = true;
+      home.hidden = false;
+      window.scrollTo(0, 0);
+    }
+
+    songs.forEach((song, index) => {
+      const button = document.createElement("button");
+
+      button.className = "song-button";
+      button.textContent = song.title;
+      button.type = "button";
+      button.addEventListener("click", () => showSong(index));
+
+      songList.appendChild(button);
+    });
+
+    document.getElementById("back").addEventListener(
+      "click",
+      showHome
+    );
+
+    window.addEventListener("popstate", () => {
+      showHome();
+    });
+  </script>
+</body>
+</html>
